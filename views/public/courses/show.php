@@ -459,7 +459,11 @@
                 </div>
                 <div style="display: flex; justify-content: space-between;">
                   <span>Next Batch:</span>
-                  <strong style="color: var(--tcm-fg);">Enrolling for Upcoming Cohort</strong>
+                  <?php if (!empty($cohortStart)): ?>
+                    <time datetime="<?= e($cohortStart->format(DATE_ATOM)) ?>"><?= e($cohortStart->format('M j, Y, g:i A')) ?> IST</time>
+                  <?php else: ?>
+                    <a href="<?= e($isBankTransfer ? $internationalEnrollmentUrl : base_url('/contact')) ?>">Request the next batch</a>
+                  <?php endif; ?>
                 </div>
               </div>
 

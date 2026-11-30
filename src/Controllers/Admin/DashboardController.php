@@ -275,7 +275,7 @@ final class DashboardController extends Controller
 
         // 6. Master Approved 31-Course Pricing & Durations Sync
         $exactCourses = [
-            ['id' => 13, 'slug' => 'full-stack-web-development', 'title' => 'Full Stack Web Development (MERN)', 'price' => 12999.00, 'orig' => 19999.00, 'duration' => '16 Weeks', 'featured' => 1],
+            ['id' => 13, 'slug' => 'full-stack-web-development', 'title' => 'Full Stack Web Development (MERN)', 'price' => 7499.00, 'orig' => 19999.00, 'duration' => '16 Weeks', 'featured' => 1],
             ['id' => 14, 'slug' => 'frontend-development-with-react', 'title' => 'Frontend Development with React', 'price' => 6999.00, 'orig' => 9999.00, 'duration' => '8 Weeks', 'featured' => 1],
             ['id' => 55, 'slug' => 'react-nextjs-frontend-engineering', 'title' => 'React & Next.js Frontend Engineering', 'price' => 7999.00, 'orig' => 11999.00, 'duration' => '8 Weeks', 'featured' => 0],
             ['id' => 56, 'slug' => 'backend-development-nodejs-apis', 'title' => 'Backend Development with Node.js & APIs', 'price' => 7999.00, 'orig' => 11999.00, 'duration' => '8 Weeks', 'featured' => 0],

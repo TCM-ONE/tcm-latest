@@ -62,7 +62,7 @@ return $GLOBALS['__TCM_CONFIG'] = [
     'app' => [
         'name'      => env('APP_NAME', 'The Code Munk'),
         'env'       => env('APP_ENV', 'development'),
-        'debug'     => (bool) env('APP_DEBUG', true),
+        'debug'     => env('APP_ENV', 'development') !== 'production' && (bool) env('APP_DEBUG', true),
         // Base URL path where the app is served, e.g. "" or "/tcm-2.0/backend/public"
         'base_path' => rtrim((string) env('APP_BASE_PATH', ''), '/'),
         'url'       => env('APP_URL', 'https://thecodemunk.in'),

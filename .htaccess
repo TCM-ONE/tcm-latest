@@ -85,6 +85,10 @@ Options -Indexes
 
     # Clean extensionless route consolidation
     RewriteRule ^courses\.html$ courses [R=301,L]
+    RewriteCond %{REQUEST_URI} ^(.*/)courses/data-analytics-excel-sql-powerbi/?$
+    RewriteRule ^courses/data-analytics-excel-sql-powerbi/?$ %1courses/data-analytics-with-excel-sql-power-bi-python [R=301,L]
+    RewriteCond %{REQUEST_URI} ^(.*/)(?:privacy|terms|partner-policy|sitemap)\.html$
+    RewriteRule ^(privacy|terms|partner-policy|sitemap)\.html$ %1$1 [R=301,L]
     RewriteRule ^workshops\.html$ workshops [R=301,L]
     RewriteRule ^about\.html$ about [R=301,L]
     RewriteRule ^contact\.html$ contact [R=301,L]

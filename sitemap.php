@@ -59,14 +59,14 @@ $urls = [
     ['loc' => '/contact',                'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
     ['loc' => '/learners-reviews.html',  'lastmod' => $today, 'changefreq' => 'weekly',  'priority' => '0.6'],
     ['loc' => '/community.html',         'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.6'],
-    ['loc' => '/partner-policy.html',    'lastmod' => $today, 'changefreq' => 'yearly',  'priority' => '0.4'],
-    ['loc' => '/privacy.html',           'lastmod' => $today, 'changefreq' => 'yearly',  'priority' => '0.3'],
-    ['loc' => '/terms.html',             'lastmod' => $today, 'changefreq' => 'yearly',  'priority' => '0.3'],
+    ['loc' => '/partner-policy',    'lastmod' => $today, 'changefreq' => 'yearly',  'priority' => '0.4'],
+    ['loc' => '/privacy',           'lastmod' => $today, 'changefreq' => 'yearly',  'priority' => '0.3'],
+    ['loc' => '/terms',             'lastmod' => $today, 'changefreq' => 'yearly',  'priority' => '0.3'],
     ['loc' => '/refund-policy', 'lastmod' => $today, 'changefreq' => 'yearly', 'priority' => '0.3'],
     ['loc' => '/internship-placement-policy', 'lastmod' => $today, 'changefreq' => 'yearly', 'priority' => '0.3'],
     ['loc' => '/certificate-policy', 'lastmod' => $today, 'changefreq' => 'yearly', 'priority' => '0.3'],
     ['loc' => '/course-information', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.5'],
-    ['loc' => '/sitemap.html',           'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.3'],
+    ['loc' => '/sitemap',           'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.3'],
 ];
 
 if (DiwaliOffer::isActive()) {
