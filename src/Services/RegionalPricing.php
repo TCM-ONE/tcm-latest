@@ -62,7 +62,8 @@ final class RegionalPricing
 
     public static function allowsNewInstallments(): bool
     {
-        return self::country() === 'IN' && self::currency() === 'INR';
+        // Use the same domestic fallback as course pricing when GeoIP is unavailable.
+        return !self::isInternational() && self::currency() === 'INR';
     }
 
     public static function preventSharedCaching(): void
