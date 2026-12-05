@@ -79,6 +79,17 @@ final class UsLearningController extends Controller
         ],
     ];
 
+    public static function guideForCourse(string $courseSlug): ?array
+    {
+        foreach (self::TOPICS as $topicSlug => $topic) {
+            if (in_array($courseSlug, array_column($topic['courses'], 0), true)) {
+                return ['path' => self::PATH . '/' . $topicSlug, 'label' => $topic['label']];
+            }
+        }
+
+        return null;
+    }
+
     public function show(array $params = []): void
     {
         $slug = $params['topic'] ?? null;

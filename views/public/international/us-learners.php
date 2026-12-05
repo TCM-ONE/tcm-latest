@@ -6,7 +6,7 @@
   <meta name="app-base" content="<?= e(base_url('/')) ?>">
   <title><?= e($title) ?></title>
   <meta name="description" content="<?= e($description) ?>">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="<?= e($canonical) ?>">
 
   <meta property="og:type" content="website">
@@ -176,7 +176,7 @@
         <h2 id="us-faq">Questions from U.S. learners</h2>
         <div class="us-learning-faq">
           <details><summary>Can I take a TCM One course from the United States?</summary><p>TCM One is based in India and teaches online. You can join remotely from the United States after confirming the cohort details.</p></details>
-          <details><summary>Are live class times scheduled for U.S. time zones?</summary><p>Schedules vary by cohort. Contact admissions before enrolling to confirm the current class time converted to your local U.S. time zone.</p></details>
+          <details><summary>What time are live classes in the United States?</summary><p>Cohorts are coordinated in India Standard Time (IST). For example, 8 p.m. IST is 9:30 a.m. Eastern Standard Time or 10:30 a.m. Eastern Daylight Time. Confirm the actual date and time of your cohort with admissions before paying.</p></details>
           <details><summary>Do I pay the displayed USD amount in dollars?</summary><p>The displayed USD figure is an estimate based on the INR course fee. Ask admissions to confirm the INR amount and payment instructions before sending payment.</p></details>
           <details><summary>Which online coding courses can I compare?</summary><p>The catalog includes courses and tracks in Full Stack development, Python, AI, data analytics, cloud and programming foundations. Availability and details can change by cohort, so check the current course pages.</p></details>
         </div>
