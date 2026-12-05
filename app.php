@@ -334,8 +334,17 @@ $router->post('/enquiry', ['TCM\Controllers\EnquiryController', 'store']);
 $router->get('/programs',           static fn () => Response::redirect('/courses'));
 $router->get('/programs.html',      static fn () => Response::redirect('/courses'));
 $router->get('/course-details.html', static function () {
-    $slug = \TCM\Core\Request::string('slug');
-    Response::redirect($slug !== '' ? ('/courses/' . rawurlencode($slug)) : '/courses');
+    $slug = \TCM\Core\Request::string('slug') ?: \TCM\Core\Request::string('course');
+    if (preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/iD', $slug) !== 1) {
+        Response::redirect('/courses', 301);
+    }
+    $course = \TCM\Models\Course::findBySlug($slug);
+    if ($course === null) {
+        http_response_code(404);
+        View::render('errors/404', [], 'public');
+        return;
+    }
+    Response::redirect('/courses/' . rawurlencode((string) $course['slug']), 301);
 });
 $router->get('/event-details.html', static function () {
     $slug = \TCM\Core\Request::string('slug');

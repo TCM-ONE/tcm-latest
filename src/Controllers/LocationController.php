@@ -147,10 +147,10 @@ final class LocationController extends Controller
             $description = 'Compare online Full Stack, Python, data and AI courses from TCM One with JMK partner classroom courses in Bilaspur, including ADCA, PGDCA, Tally and programming.';
         } elseif ($slug === 'raipur') {
             $title = 'Online Coding Classes in Raipur, Chhattisgarh | TCM One';
-            $description = 'Join live online coding classes from Raipur. Compare Full Stack, frontend, Python, data analytics and AI courses, project work, fees and current cohort schedules.';
+            $description = 'Compare live online full stack and web development courses you can take from Raipur. Review MERN and React syllabuses, project work, fees and batch schedules.';
         } elseif ($slug === 'durg') {
             $title = 'Online Coding Classes in Durg–Bhilai | TCM One';
-            $description = 'Explore online coding classes for Durg and Bhilai learners: Full Stack, frontend, Python, data analytics and AI with live sessions and guided projects.';
+            $description = 'Compare live online coding classes for Durg and Bhilai, including beginner Python and web development. Review prerequisites, projects, fees and batch timings.';
         }
         $this->view('public/locations/show', [
             'location' => $location,

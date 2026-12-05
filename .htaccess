@@ -47,7 +47,7 @@ Options -Indexes
     RewriteCond %{QUERY_STRING} (^|&)course=ai-automation(&|$) [NC]
     RewriteRule ^course-details\.html$ courses/ai-automation-nocode-tools? [R=301,L,NE]
     RewriteCond %{QUERY_STRING} (^|&)course=data-analytics(&|$) [NC]
-    RewriteRule ^course-details\.html$ courses/data-analytics-excel-sql-powerbi? [R=301,L,NE]
+    RewriteRule ^course-details\.html$ courses/data-analytics-with-excel-sql-power-bi-python [R=301,L,NE,QSD]
     RewriteCond %{QUERY_STRING} (^|&)course=data-science-ai(&|$) [NC]
     RewriteRule ^course-details\.html$ courses/data-science-machine-learning-foundations? [R=301,L,NE]
     RewriteCond %{QUERY_STRING} (^|&)course=career-transition-program(&|$) [NC]
@@ -63,6 +63,8 @@ Options -Indexes
     RewriteCond %{QUERY_STRING} (^|&)course=mobile-app-dev(&|$) [NC]
     RewriteRule ^course-details\.html$ courses/mobile-app-development-react-native? [R=301,L,NE]
     RewriteRule ^courses/dsa-with-java$ courses/dsa-problem-solving-java [R=301,L,NE]
+    RewriteRule ^courses/data-analytics-excel-sql-powerbi/?$ courses/data-analytics-with-excel-sql-power-bi-python [R=301,L]
+    RewriteRule ^course-details\.html$ app.php [L]
 
     # Block direct access to application internals and secrets
     RewriteRule ^(src|config|database|storage|views|bin|docs|artifacts)(/|$) - [F,L]
@@ -85,6 +87,8 @@ Options -Indexes
 
     # Clean extensionless route consolidation
     RewriteRule ^courses\.html$ courses [R=301,L]
+    RewriteCond %{THE_REQUEST} \s/+[^\s?]*(?:privacy|terms|partner-policy|sitemap|course-information|refund-policy|certificate-policy|internship-placement-policy)\.html[\s?] [NC]
+    RewriteRule ^(privacy|terms|partner-policy|sitemap|course-information|refund-policy|certificate-policy|internship-placement-policy)\.html$ $1 [R=301,L]
     RewriteRule ^workshops\.html$ workshops [R=301,L]
     RewriteRule ^about\.html$ about [R=301,L]
     RewriteRule ^contact\.html$ contact [R=301,L]

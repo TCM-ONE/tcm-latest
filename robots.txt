@@ -30,7 +30,6 @@ Disallow: /storage/
 Disallow: /bin/
 Disallow: /artifacts/
 Disallow: /*.php$
-Disallow: /course-details.html
 Disallow: /event-details.html
 
 Sitemap: https://thecodemunk.in/sitemap.xml

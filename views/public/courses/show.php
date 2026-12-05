@@ -554,11 +554,18 @@
       </div>
     </section>
     <?php if ($price > 0): ?>
+    <?php $usGuide = \TCM\Controllers\UsLearningController::guideForCourse((string) $course['slug']); ?>
     <section class="container mt-4" aria-labelledby="international-learning-heading">
       <div class="border-top pt-4">
         <h2 id="international-learning-heading" class="tcm-h3">Can I take this course from outside India?</h2>
         <p class="text-muted">Review the cohort time and teaching language before enrolling from abroad. The international enrollment page lets you request a time zone and review the applicable fee and payment options.</p>
-        <p><a href="<?= e($internationalEnrollmentUrl) ?>">Review international enrollment</a> · <a href="<?= e(base_url('/online-coding-courses-usa')) ?>">Compare courses for U.S. learners</a></p>
+        <p><a href="<?= e($internationalEnrollmentUrl) ?>">Review international enrollment</a> ·
+          <?php if ($usGuide !== null): ?>
+            <a href="<?= e(base_url($usGuide['path'])) ?>">Compare <?= e($usGuide['label']) ?> courses for U.S. learners</a>
+          <?php else: ?>
+            <a href="<?= e(base_url(\TCM\Controllers\UsLearningController::PATH)) ?>">Compare courses for U.S. learners</a>
+          <?php endif; ?>
+        </p>
       </div>
     </section>
     <?php endif; ?>
