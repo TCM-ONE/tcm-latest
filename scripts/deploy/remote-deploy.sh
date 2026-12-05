@@ -56,6 +56,7 @@ fi
 
 curl --fail --silent --show-error --retry 3 --retry-delay 2 --max-time 15 "$health_url/health" >/dev/null
 curl --fail --silent --show-error --retry 3 --retry-delay 2 --max-time 15 "$health_url/" >/dev/null
+curl --fail --silent --show-error --retry 3 --retry-delay 2 --max-time 15 "$health_url/locations" >/dev/null
 
 rollback_required=0
 trap - EXIT
