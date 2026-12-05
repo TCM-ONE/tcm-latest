@@ -13,7 +13,7 @@ final class UsLearningController extends Controller
     private const TOPICS = [
         'python' => [
             'label' => 'Python programming',
-            'heading' => 'Live online Python courses for U.S. learners',
+            'heading' => 'Live online Python classes for beginners in the U.S.',
             'description' => 'Compare beginner Python classes and a Python for AI and ML course. Explore practical scripts, coding exercises, and live cohort details for U.S. learners.',
             'intro' => 'Start with Python programming fundamentals, then choose whether to use the language for everyday automation, data work, or machine learning. TCM One offers live online cohorts you can join from the United States.',
             'courses' => [
@@ -29,7 +29,7 @@ final class UsLearningController extends Controller
         ],
         'data-analysis' => [
             'label' => 'Data analysis',
-            'heading' => 'Live online data analysis courses for U.S. learners',
+            'heading' => 'Live online data analytics courses for U.S. learners',
             'description' => 'Compare live data analytics courses with Excel, SQL, Python, and Power BI. Choose a path for reporting, dashboard design, or analysis with Pandas.',
             'intro' => 'Learn to clean data, answer business questions with SQL, and present your findings. Compare courses based on whether you want to use Python for analysis or build reports and dashboards in Power BI.',
             'courses' => [
@@ -62,7 +62,7 @@ final class UsLearningController extends Controller
         ],
         'web-development' => [
             'label' => 'Web development',
-            'heading' => 'Live online web development courses for U.S. learners',
+            'heading' => 'Live online full stack web development for U.S. learners',
             'description' => 'Compare full stack, React frontend, and Node.js backend training. Review the curriculum and practice building an application that calls a web API.',
             'intro' => 'Start with a full stack course if you want to build both the interface and the server. Choose a frontend or backend course if you already know which part of the application you want to focus on.',
             'courses' => [
