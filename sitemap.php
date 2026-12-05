@@ -4,73 +4,63 @@ declare(strict_types=1);
 
 require __DIR__ . '/src/bootstrap.php';
 
+use TCM\Controllers\LocationController;
 use TCM\Core\Database;
 use TCM\Core\WorkshopData;
 use TCM\Services\DiwaliOffer;
 
 $appUrl = rtrim((string) config('app.url', 'https://thecodemunk.in'), '/');
-$today = (new DateTimeImmutable('now', new DateTimeZone('Asia/Kolkata')))->format('Y-m-d');
 
 $urls = [
-    ['loc' => '/',                      'lastmod' => $today, 'changefreq' => 'weekly',  'priority' => '1.0'],
-    ['loc' => '/learn',                 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.8'],
-    ['loc' => '/learn/interview-preparation', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/learn/python',          'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/learn/html',            'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/learn/css',             'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/learn/scss',            'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/learn/bootstrap',       'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/learn/java',            'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/learn/spring-boot',     'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/learn/github-cicd',      'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations',              'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.8'],
-    ['loc' => '/locations/chhattisgarh',  'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.8'],
-    ['loc' => '/locations/bengaluru',     'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/mumbai',        'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/delhi-ncr',     'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/hyderabad',     'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/pune',          'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/chennai',       'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/kolkata',       'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/ahmedabad',     'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/bilaspur',      'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/nagpur',        'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/balaghat',      'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/raipur',        'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/durg',          'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/courses',                'lastmod' => $today, 'changefreq' => 'weekly',  'priority' => '0.9'],
-    ['loc' => '/online-coding-courses-usa', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/online-coding-courses-usa/python', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/online-coding-courses-usa/data-analysis', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/online-coding-courses-usa/ai-machine-learning', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/online-coding-courses-usa/web-development', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/courses/tracks/web-mobile-development', 'lastmod' => $today, 'changefreq' => 'weekly', 'priority' => '0.8'],
-    ['loc' => '/courses/tracks/programming-foundations', 'lastmod' => $today, 'changefreq' => 'weekly', 'priority' => '0.8'],
-    ['loc' => '/courses/tracks/ai-automation', 'lastmod' => $today, 'changefreq' => 'weekly', 'priority' => '0.8'],
-    ['loc' => '/courses/tracks/data-analytics', 'lastmod' => $today, 'changefreq' => 'weekly', 'priority' => '0.8'],
-    ['loc' => '/courses/tracks/cloud-devops', 'lastmod' => $today, 'changefreq' => 'weekly', 'priority' => '0.8'],
-    ['loc' => '/courses/tracks/career-dsa', 'lastmod' => $today, 'changefreq' => 'weekly', 'priority' => '0.8'],
-    ['loc' => '/courses/tracks/design-business', 'lastmod' => $today, 'changefreq' => 'weekly', 'priority' => '0.8'],
-    ['loc' => '/workshops',              'lastmod' => $today, 'changefreq' => 'weekly',  'priority' => '0.9'],
-    ['loc' => '/tech-updates',           'lastmod' => $today, 'changefreq' => 'daily',   'priority' => '0.8'],
-    ['loc' => '/for-institutions',       'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.8'],
-    ['loc' => '/partners',               'lastmod' => $today, 'changefreq' => 'weekly',  'priority' => '0.7'],
-    ['loc' => '/about',                  'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/contact',                'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/learners-reviews.html',  'lastmod' => $today, 'changefreq' => 'weekly',  'priority' => '0.6'],
-    ['loc' => '/community.html',         'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.6'],
-    ['loc' => '/partner-policy',    'lastmod' => $today, 'changefreq' => 'yearly',  'priority' => '0.4'],
-    ['loc' => '/privacy',           'lastmod' => $today, 'changefreq' => 'yearly',  'priority' => '0.3'],
-    ['loc' => '/terms',             'lastmod' => $today, 'changefreq' => 'yearly',  'priority' => '0.3'],
-    ['loc' => '/refund-policy', 'lastmod' => $today, 'changefreq' => 'yearly', 'priority' => '0.3'],
-    ['loc' => '/internship-placement-policy', 'lastmod' => $today, 'changefreq' => 'yearly', 'priority' => '0.3'],
-    ['loc' => '/certificate-policy', 'lastmod' => $today, 'changefreq' => 'yearly', 'priority' => '0.3'],
-    ['loc' => '/course-information', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.5'],
-    ['loc' => '/sitemap',           'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.3'],
+    ['loc' => '/',                      'changefreq' => 'weekly',  'priority' => '1.0'],
+    ['loc' => '/learn',                 'changefreq' => 'monthly', 'priority' => '0.8'],
+    ['loc' => '/learn/interview-preparation', 'changefreq' => 'monthly', 'priority' => '0.7'],
+    ['loc' => '/learn/python',          'changefreq' => 'monthly', 'priority' => '0.7'],
+    ['loc' => '/learn/html',            'changefreq' => 'monthly', 'priority' => '0.7'],
+    ['loc' => '/learn/css',             'changefreq' => 'monthly', 'priority' => '0.7'],
+    ['loc' => '/learn/scss',            'changefreq' => 'monthly', 'priority' => '0.7'],
+    ['loc' => '/learn/bootstrap',       'changefreq' => 'monthly', 'priority' => '0.7'],
+    ['loc' => '/learn/java',            'changefreq' => 'monthly', 'priority' => '0.7'],
+    ['loc' => '/learn/spring-boot',     'changefreq' => 'monthly', 'priority' => '0.7'],
+    ['loc' => '/learn/github-cicd',      'changefreq' => 'monthly', 'priority' => '0.7'],
+    ['loc' => '/locations',              'changefreq' => 'monthly', 'priority' => '0.8'],
+    ['loc' => '/courses',                'changefreq' => 'weekly',  'priority' => '0.9'],
+    ['loc' => '/online-coding-courses-usa', 'changefreq' => 'monthly', 'priority' => '0.7'],
+    ['loc' => '/online-coding-courses-usa/python', 'changefreq' => 'monthly', 'priority' => '0.7'],
+    ['loc' => '/online-coding-courses-usa/data-analysis', 'changefreq' => 'monthly', 'priority' => '0.7'],
+    ['loc' => '/online-coding-courses-usa/ai-machine-learning', 'changefreq' => 'monthly', 'priority' => '0.7'],
+    ['loc' => '/online-coding-courses-usa/web-development', 'changefreq' => 'monthly', 'priority' => '0.7'],
+    ['loc' => '/courses/tracks/web-mobile-development', 'changefreq' => 'weekly', 'priority' => '0.8'],
+    ['loc' => '/courses/tracks/programming-foundations', 'changefreq' => 'weekly', 'priority' => '0.8'],
+    ['loc' => '/courses/tracks/ai-automation', 'changefreq' => 'weekly', 'priority' => '0.8'],
+    ['loc' => '/courses/tracks/data-analytics', 'changefreq' => 'weekly', 'priority' => '0.8'],
+    ['loc' => '/courses/tracks/cloud-devops', 'changefreq' => 'weekly', 'priority' => '0.8'],
+    ['loc' => '/courses/tracks/career-dsa', 'changefreq' => 'weekly', 'priority' => '0.8'],
+    ['loc' => '/courses/tracks/design-business', 'changefreq' => 'weekly', 'priority' => '0.8'],
+    ['loc' => '/workshops',              'changefreq' => 'weekly',  'priority' => '0.9'],
+    ['loc' => '/tech-updates',           'changefreq' => 'daily',   'priority' => '0.8'],
+    ['loc' => '/for-institutions',       'changefreq' => 'monthly', 'priority' => '0.8'],
+    ['loc' => '/partners',               'changefreq' => 'weekly',  'priority' => '0.7'],
+    ['loc' => '/about',                  'changefreq' => 'monthly', 'priority' => '0.7'],
+    ['loc' => '/contact',                'changefreq' => 'monthly', 'priority' => '0.7'],
+    ['loc' => '/learners-reviews.html',  'changefreq' => 'weekly',  'priority' => '0.6'],
+    ['loc' => '/community.html',         'changefreq' => 'monthly', 'priority' => '0.6'],
+    ['loc' => '/partner-policy',    'changefreq' => 'yearly',  'priority' => '0.4'],
+    ['loc' => '/privacy',           'changefreq' => 'yearly',  'priority' => '0.3'],
+    ['loc' => '/terms',             'changefreq' => 'yearly',  'priority' => '0.3'],
+    ['loc' => '/refund-policy', 'changefreq' => 'yearly', 'priority' => '0.3'],
+    ['loc' => '/internship-placement-policy', 'changefreq' => 'yearly', 'priority' => '0.3'],
+    ['loc' => '/certificate-policy', 'changefreq' => 'yearly', 'priority' => '0.3'],
+    ['loc' => '/course-information', 'changefreq' => 'monthly', 'priority' => '0.5'],
+    ['loc' => '/sitemap',           'changefreq' => 'monthly', 'priority' => '0.3'],
 ];
 
+foreach (array_keys(LocationController::locations()) as $slug) {
+    $urls[] = ['loc' => '/locations/' . rawurlencode($slug), 'changefreq' => 'monthly', 'priority' => '0.7'];
+}
+
 if (DiwaliOffer::isActive()) {
-    $urls[] = ['loc' => '/diwali-offer-2026', 'lastmod' => $today, 'changefreq' => 'daily', 'priority' => '0.9'];
+    $urls[] = ['loc' => '/diwali-offer-2026', 'changefreq' => 'daily', 'priority' => '0.9'];
 }
 
 // Published Courses from DB (Single source of truth)
@@ -79,7 +69,7 @@ try {
     foreach ($courses as $c) {
         $slug = (string) ($c['slug'] ?? '');
         if ($slug === '') continue;
-        $mod = substr((string) ($c['updated_at'] ?? $today), 0, 10) ?: $today;
+        $mod = substr((string) ($c['updated_at'] ?? ''), 0, 10);
         $urls[] = [
             'loc' => '/courses/' . rawurlencode($slug),
             'lastmod' => $mod,
@@ -97,7 +87,7 @@ try {
     foreach ($partners as $partner) {
         $slug = (string) ($partner['slug'] ?? '');
         if ($slug === '') continue;
-        $mod = substr((string) ($partner['updated_at'] ?? $today), 0, 10) ?: $today;
+        $mod = substr((string) ($partner['updated_at'] ?? ''), 0, 10);
         $urls[] = [
             'loc' => '/partners/' . rawurlencode($slug),
             'lastmod' => $mod,
@@ -117,7 +107,6 @@ try {
         if ($slug === '') continue;
         $urls[] = [
             'loc' => '/workshops/' . rawurlencode($slug),
-            'lastmod' => $today,
             'changefreq' => 'weekly',
             'priority' => '0.8',
         ];
@@ -132,8 +121,8 @@ try {
     foreach ($posts as $p) {
         $slug = (string) ($p['slug'] ?? '');
         if ($slug === '') continue;
-        $timestamp = $p['updated_at'] ?: $p['published_at'] ?: $today;
-        $mod = substr((string) $timestamp, 0, 10) ?: $today;
+        $timestamp = $p['updated_at'] ?: $p['published_at'] ?: '';
+        $mod = substr((string) $timestamp, 0, 10);
         $urls[] = [
             'loc' => '/tech-updates/' . rawurlencode($slug),
             'lastmod' => $mod,
@@ -154,7 +143,9 @@ echo "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
 foreach ($urls as $url) {
     echo "  <url>\n";
     echo '    <loc>' . htmlspecialchars($appUrl . $url['loc'], ENT_XML1) . "</loc>\n";
-    echo '    <lastmod>' . htmlspecialchars((string) $url['lastmod'], ENT_XML1) . "</lastmod>\n";
+    if (preg_match('/^\d{4}-\d{2}-\d{2}$/D', $url['lastmod'] ?? '') === 1) {
+        echo '    <lastmod>' . $url['lastmod'] . "</lastmod>\n";
+    }
     echo '    <changefreq>' . htmlspecialchars((string) $url['changefreq'], ENT_XML1) . "</changefreq>\n";
     echo '    <priority>' . htmlspecialchars((string) $url['priority'], ENT_XML1) . "</priority>\n";
     echo "  </url>\n";

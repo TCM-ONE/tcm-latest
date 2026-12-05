@@ -11,7 +11,7 @@ use TCM\Services\DiwaliOffer;
 final class LocationController extends Controller
 {
     /** @return array<string,array<string,string>> */
-    private function locations(): array
+    public static function locations(): array
     {
         return [
             'bengaluru' => [
@@ -92,6 +92,138 @@ final class LocationController extends Controller
                 'audience' => 'Durg and Bhilai students, graduates and early-career professionals comparing online programming, software, analytics or AI courses.',
                 'localNote' => 'TCM One’s Durg–Bhilai learning option is remote, with no local TCM classroom claimed. Compare prerequisites, weekly live-session times, project expectations and course fees before choosing a cohort. Programming and web foundations suit learners starting out; Full Stack, analytics and AI courses cover different next steps. Contact admissions to confirm the current schedule.',
             ],
+            'jaipur' => [
+                'name' => 'Jaipur', 'region' => 'Rajasthan', 'focus' => 'web development and beginner programming',
+                'intro' => 'Join live online classes from Jaipur and compare TCM One courses in web development and beginner programming.',
+                'audience' => 'Students and graduates comparing online development courses.',
+                'localNote' => 'If your goal is a portfolio for a first software role, compare building one site with HTML and CSS against a full stack programme that also covers APIs and databases.',
+            ],
+            'lucknow' => [
+                'name' => 'Lucknow', 'region' => 'Uttar Pradesh', 'focus' => 'Python, Java and full stack web development',
+                'intro' => 'Join live online classes from Lucknow and compare TCM One courses in Python, Java and full stack web development.',
+                'audience' => 'College students and graduates planning their first software projects.',
+                'localNote' => 'Start with Python if you want to automate files and reports. Compare Java and DSA if your immediate goal is practising technical interview problems.',
+            ],
+            'kanpur' => [
+                'name' => 'Kanpur', 'region' => 'Uttar Pradesh', 'focus' => 'Python, data analysis and engineering projects',
+                'intro' => 'Join live online classes from Kanpur and compare TCM One courses in Python, data analysis and engineering projects.',
+                'audience' => 'Engineering students and learners moving into analytics.',
+                'localNote' => 'If you already work with lab or project data, compare Python for cleaning files with an Excel and Power BI course for communicating trends in a dashboard.',
+            ],
+            'chandigarh' => [
+                'name' => 'Chandigarh', 'region' => 'Chandigarh', 'focus' => 'frontend engineering and full stack applications',
+                'intro' => 'Join live online classes from Chandigarh and compare TCM One courses in frontend engineering and full stack applications.',
+                'audience' => 'Students and professionals in Chandigarh and the wider Tricity.',
+                'localNote' => 'Choose React if you already know JavaScript and want to focus on interfaces. Choose full stack if your portfolio needs to show server and database work as well.',
+            ],
+            'dehradun' => [
+                'name' => 'Dehradun', 'region' => 'Uttarakhand', 'focus' => 'beginner coding and frontend development',
+                'intro' => 'Join live online classes from Dehradun and compare TCM One courses in beginner coding and frontend development.',
+                'audience' => 'Learners balancing classes with school, college or work.',
+                'localNote' => 'Compare the introductory website course with the longer React course. Check how much JavaScript the course expects and when you can set aside time for assignments.',
+            ],
+            'jammu' => [
+                'name' => 'Jammu', 'region' => 'Jammu and Kashmir', 'focus' => 'programming foundations and web development',
+                'intro' => 'Join live online classes from Jammu and compare TCM One courses in programming foundations and web development.',
+                'audience' => 'Beginners and college students comparing live online instruction.',
+                'localNote' => 'Before joining an online cohort, ask how to catch up after a missed session and whether your project can be reviewed asynchronously.',
+            ],
+            'indore' => [
+                'name' => 'Indore', 'region' => 'Madhya Pradesh', 'focus' => 'full stack development, SQL and cloud deployment',
+                'intro' => 'Join live online classes from Indore and compare TCM One courses in full stack development, SQL and cloud deployment.',
+                'audience' => 'Graduates and developers building a portfolio.',
+                'localNote' => 'If you already have a demo application, compare a backend API course with cloud training that helps you deploy and maintain it.',
+            ],
+            'bhopal' => [
+                'name' => 'Bhopal', 'region' => 'Madhya Pradesh', 'focus' => 'Python, full stack and interview preparation',
+                'intro' => 'Join live online classes from Bhopal and compare TCM One courses in Python, full stack and interview preparation.',
+                'audience' => 'College students and graduates looking for structured coding practice.',
+                'localNote' => 'For campus interview preparation, compare the DSA syllabus with a project-based full stack course. Decide whether your current gap is problem solving or demonstrable project work.',
+            ],
+            'surat' => [
+                'name' => 'Surat', 'region' => 'Gujarat', 'focus' => 'Excel, SQL and Power BI reporting',
+                'intro' => 'Join live online classes from Surat and compare TCM One courses in Excel, SQL and Power BI reporting.',
+                'audience' => 'Learners interested in reporting, operations or data roles.',
+                'localNote' => 'If you work with inventory or sales spreadsheets, compare courses on cleaning tabular data, querying it with SQL and explaining results through a Power BI dashboard.',
+            ],
+            'vadodara' => [
+                'name' => 'Vadodara', 'region' => 'Gujarat', 'focus' => 'Python automation and data reporting',
+                'intro' => 'Join live online classes from Vadodara and compare TCM One courses in Python automation and data reporting.',
+                'audience' => 'Students and working professionals using spreadsheets or recurring reports.',
+                'localNote' => 'Choose Python automation if you regularly repeat file and data tasks. Start with data analytics if you need to summarise results and build dashboards first.',
+            ],
+            'nashik' => [
+                'name' => 'Nashik', 'region' => 'Maharashtra', 'focus' => 'Python, analytics and web development',
+                'intro' => 'Join live online classes from Nashik and compare TCM One courses in Python, analytics and web development.',
+                'audience' => 'Students and working professionals comparing practical tech skills.',
+                'localNote' => 'Bring a sample workbook or a simple project idea to admissions. It can help you decide whether to start with reporting, scripting or building an application.',
+            ],
+            'kochi' => [
+                'name' => 'Kochi', 'region' => 'Kerala', 'focus' => 'React, Node.js and live full stack training',
+                'intro' => 'Join live online classes from Kochi and compare TCM One courses in React, Node.js and live full stack training.',
+                'audience' => 'Learners preparing for frontend or backend development roles.',
+                'localNote' => 'Compare frontend and backend modules before committing to a full stack course. Ask whether your chosen cohort includes deployment practice and project feedback.',
+            ],
+            'thiruvananthapuram' => [
+                'name' => 'Thiruvananthapuram', 'region' => 'Kerala', 'focus' => 'cloud deployment and software development',
+                'intro' => 'Join live online classes from Thiruvananthapuram and compare TCM One courses in cloud deployment and software development.',
+                'audience' => 'Developers and students who want to ship their first online project.',
+                'localNote' => 'If you can already build a small application, compare deployment fundamentals with a longer course covering containers and delivery workflows.',
+            ],
+            'coimbatore' => [
+                'name' => 'Coimbatore', 'region' => 'Tamil Nadu', 'focus' => 'Python automation, data dashboards and web applications',
+                'intro' => 'Join live online classes from Coimbatore and compare TCM One courses in Python automation, data dashboards and web applications.',
+                'audience' => 'Engineering students and professionals exploring data or development.',
+                'localNote' => 'Choose a learning path around a specific project. Python suits a repeatable file workflow, while a dashboard course is a better fit for comparing metrics and sharing reports.',
+            ],
+            'visakhapatnam' => [
+                'name' => 'Visakhapatnam', 'region' => 'Andhra Pradesh', 'focus' => 'data analysis, SQL and full stack development',
+                'intro' => 'Join live online classes from Visakhapatnam and compare TCM One courses in data analysis, SQL and full stack development.',
+                'audience' => 'College students and graduates comparing remote technical courses.',
+                'localNote' => 'Compare the data and software tracks by their final deliverables. A reporting dashboard demonstrates different skills from a web application backed by a database.',
+            ],
+            'vijayawada' => [
+                'name' => 'Vijayawada', 'region' => 'Andhra Pradesh', 'focus' => 'beginner Python, Java and problem solving',
+                'intro' => 'Join live online classes from Vijayawada and compare TCM One courses in beginner Python, Java and problem solving.',
+                'audience' => 'College learners getting started with programming.',
+                'localNote' => 'Start with basic programming before tackling DSA. Review each syllabus to see how much time it gives to functions, debugging and independent exercises.',
+            ],
+            'bhubaneswar' => [
+                'name' => 'Bhubaneswar', 'region' => 'Odisha', 'focus' => 'software development, Python and machine learning',
+                'intro' => 'Join live online classes from Bhubaneswar and compare TCM One courses in software development, Python and machine learning.',
+                'audience' => 'Students and graduates comparing programming and AI paths.',
+                'localNote' => 'If AI is your goal, start by checking whether you can write Python functions and work with a dataset. Compare Python for AI with the broader machine-learning fundamentals course.',
+            ],
+            'patna' => [
+                'name' => 'Patna', 'region' => 'Bihar', 'focus' => 'beginner programming, web development and DSA',
+                'intro' => 'Join live online classes from Patna and compare TCM One courses in beginner programming, web development and DSA.',
+                'audience' => 'Learners building coding skills before college projects or interviews.',
+                'localNote' => 'For your first project, compare building a site with HTML and CSS against automating a file task in Python. Move to DSA once you are comfortable writing and debugging simple programs.',
+            ],
+            'ranchi' => [
+                'name' => 'Ranchi', 'region' => 'Jharkhand', 'focus' => 'Python, data reporting and programming foundations',
+                'intro' => 'Join live online classes from Ranchi and compare TCM One courses in Python, data reporting and programming foundations.',
+                'audience' => 'Students and early-career professionals preparing a first portfolio.',
+                'localNote' => 'Compare the beginner Python and analytics courses based on what you want to show in an interview: a working script or a report that explains a finding.',
+            ],
+            'guwahati' => [
+                'name' => 'Guwahati', 'region' => 'Assam', 'focus' => 'live online Python, full stack and data analytics',
+                'intro' => 'Join live online classes from Guwahati and compare TCM One courses in live online Python, full stack and data analytics.',
+                'audience' => 'Students and working professionals comparing remote training in Assam.',
+                'localNote' => 'Ask for the weekly schedule in IST before choosing a cohort, and confirm how to get feedback on a coding project or analytics assignment.',
+            ],
+            'shillong' => [
+                'name' => 'Shillong', 'region' => 'Meghalaya', 'focus' => 'beginner coding, web projects and Python',
+                'intro' => 'Join live online classes from Shillong and compare TCM One courses in beginner coding, web projects and Python.',
+                'audience' => 'Learners who want to start coding through a small project.',
+                'localNote' => 'Choose a small website if you want a visible result to share. Choose Python if you want to process files, clean data or automate repeated work.',
+            ],
+            'panaji' => [
+                'name' => 'Panaji', 'region' => 'Goa', 'focus' => 'web development and Python automation',
+                'intro' => 'Join live online classes from Panaji and compare TCM One courses in web development and Python automation.',
+                'audience' => 'Learners interested in building websites or automating routine tasks.',
+                'localNote' => 'For a project you can finish alongside work or study, compare the HTML and CSS starter course with a Python course built around small scripts.',
+            ],
             'chhattisgarh' => [
                 'name' => 'Chhattisgarh', 'region' => 'Chhattisgarh', 'focus' => 'online coding, software development, data analytics and AI learning',
                 'intro' => 'Learners across Chhattisgarh can join TCM One’s live online technology programmes remotely. Explore web and Full Stack development, Python, data analytics, AI and DSA courses, plus local information for Bilaspur, Raipur and Durg–Bhilai.',
@@ -105,7 +237,7 @@ final class LocationController extends Controller
     {
         $appUrl = rtrim((string) config('app.url', 'https://thecodemunk.in'), '/');
         $this->view('public/locations/index', [
-            'locations' => $this->locations(),
+            'locations' => self::locations(),
             'appUrl' => $appUrl,
             'canonical' => $appUrl . '/locations',
             'title' => 'Online Coding Courses Across India | TCM One',
@@ -128,7 +260,7 @@ final class LocationController extends Controller
             ], null);
             return;
         }
-        $locations = $this->locations();
+        $locations = self::locations();
         if (!isset($locations[$slug])) {
             http_response_code(404);
             $this->view('errors/404', [
@@ -147,10 +279,10 @@ final class LocationController extends Controller
             $description = 'Compare online Full Stack, Python, data and AI courses from TCM One with JMK partner classroom courses in Bilaspur, including ADCA, PGDCA, Tally and programming.';
         } elseif ($slug === 'raipur') {
             $title = 'Online Coding Classes in Raipur, Chhattisgarh | TCM One';
-            $description = 'Join live online coding classes from Raipur. Compare Full Stack, frontend, Python, data analytics and AI courses, project work, fees and current cohort schedules.';
+            $description = 'Compare live online full stack and web development courses you can take from Raipur. Review MERN and React syllabuses, project work, fees and batch schedules.';
         } elseif ($slug === 'durg') {
             $title = 'Online Coding Classes in Durg–Bhilai | TCM One';
-            $description = 'Explore online coding classes for Durg and Bhilai learners: Full Stack, frontend, Python, data analytics and AI with live sessions and guided projects.';
+            $description = 'Compare live online coding classes for Durg and Bhilai, including beginner Python and web development. Review prerequisites, projects, fees and batch timings.';
         }
         $this->view('public/locations/show', [
             'location' => $location,

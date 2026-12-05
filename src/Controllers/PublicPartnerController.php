@@ -25,7 +25,8 @@ final class PublicPartnerController extends Controller
         $partners=Database::all($sql,$args);
         $cities=Database::all("SELECT DISTINCT city FROM partners WHERE status='active' AND public_status='published' AND city IS NOT NULL ORDER BY city");
         $directoryDescription = 'Explore TCM One’s institutional partners, local education centres and current partner courses, including JMK Computer Education Centre in Bilaspur, Chhattisgarh.';
-        $this->view('public/partners/index',['title'=>'Education Partners in India | TCM One','description'=>$directoryDescription,'canonicalUrl'=>base_url('/partners'),'socialTitle'=>'TCM One Education Partners','socialDescription'=>$directoryDescription,'socialImage'=>base_url('/assets/tcm-og-share.png'),'partners'=>$partners,'cities'=>$cities,'city'=>$city,'search'=>$search,'type'=>$type,'courseFilter'=>$courseFilter],'public');
+        $canonicalUrl = rtrim((string) config('app.url', 'https://thecodemunk.in'), '/') . '/partners';
+        $this->view('public/partners/index',['title'=>'Education Partners in India | TCM One','description'=>$directoryDescription,'canonicalUrl'=>$canonicalUrl,'socialTitle'=>'TCM One Education Partners','socialDescription'=>$directoryDescription,'socialImage'=>base_url('/assets/tcm-og-share.png'),'partners'=>$partners,'cities'=>$cities,'city'=>$city,'search'=>$search,'type'=>$type,'courseFilter'=>$courseFilter],'public');
     }
 
     public function show(array $params): void
