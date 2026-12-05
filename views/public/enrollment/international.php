@@ -1,3 +1,4 @@
+<?php $canChooseCohort = $canTransfer && $batches !== []; ?>
 <!doctype html>
 <html lang="en-US">
 <head>
@@ -62,11 +63,11 @@
           <?php foreach ($zoneLabels + array_combine($zones, $zones) as $zone => $label): ?><option value="<?= e($zone) ?>" <?= $fields['timezone'] === $zone ? 'selected' : '' ?>><?= e($label) ?></option><?php endforeach; ?>
         </select></label>
         <label class="full">Cohort preference<select name="batch" id="enrollment-batch" required>
-          <option value="">Choose a cohort or request a time</option>
-          <?php if ($canTransfer): ?>
+          <?php if ($canChooseCohort): ?>
+            <option value="">Choose a cohort or request a time</option>
             <?php foreach ($batches as $id => $start): ?><option value="<?= e((string) $id) ?>" data-start="<?= e($start) ?>" <?= $fields['batch'] === (string) $id ? 'selected' : '' ?>><?= e((new DateTimeImmutable($start))->format('M j, Y, g:i A')) ?> IST</option><?php endforeach; ?>
           <?php endif; ?>
-          <option value="request" <?= $fields['batch'] === 'request' ? 'selected' : '' ?>>Request a different time</option>
+          <option value="request" <?= !$canChooseCohort || $fields['batch'] === 'request' ? 'selected' : '' ?>>Request a cohort time</option>
         </select></label>
         <label class="full">Preferred days and times if requesting a different cohort<textarea name="timing" maxlength="240" rows="2"><?= e($fields['timing']) ?></textarea></label>
         <label class="full">How did you discover TCMOne? (optional)<select name="discovery">
@@ -76,18 +77,18 @@
       </div>
       <p><a href="<?= e(base_url('/terms')) ?>">Terms and conditions</a> · <a href="<?= e(base_url('/privacy')) ?>">Privacy policy</a> · <a href="<?= e(base_url('/refund-policy')) ?>">Refund and cancellation policy</a></p>
       <label class="checkout-consent"><input type="checkbox" name="consent" value="1" required> I’ve reviewed the policies and understand that any payment is made in INR.</label>
-      <button type="submit" class="checkout-button">Continue</button>
+      <button type="submit" class="checkout-button"><?= $canChooseCohort ? 'Continue' : 'Request a cohort time' ?></button>
     </form>
     <aside class="checkout-panel checkout-summary" aria-labelledby="enrollment-summary">
       <h2 id="enrollment-summary">Enrollment summary</h2>
       <img src="<?= e(course_thumbnail_url($course['thumbnail'] ?? null, $course['slug'])) ?>" alt="">
       <h3><?= e($course['title']) ?></h3>
       <p><?= e($course['duration'] ?: 'Confirm duration with admissions') ?> · Online</p>
-      <?php if (!$batches): ?><p>There are currently no selectable cohorts. You can request a preferred time.</p><?php endif; ?>
-      <p><?= $canTransfer ? 'Pay in full by bank transfer' : 'Tuition estimate · Contact admissions for payment availability' ?></p>
+      <?php if (!$canChooseCohort): ?><p>Request a preferred time. Admissions will confirm the schedule, teaching language and payment availability before you pay.</p><?php endif; ?>
+      <p><?= $canChooseCohort ? 'Pay in full by bank transfer' : 'International tuition estimate' ?></p>
       <p class="checkout-price" id="enrollment-inr-total" aria-live="polite">INR <?= e(number_format($amount, 2)) ?></p>
       <p id="enrollment-estimate" aria-live="polite"><?= $fields['currency'] !== 'INR' ? e($estimates[$fields['currency']] ?? '') : '' ?></p>
-      <?php if ($canTransfer): ?>
+      <?php if ($canChooseCohort): ?>
         <p>Your bank may apply conversion or transfer fees. Sign in with the email above to view transfer instructions and submit proof. Admissions confirms payment and cohort assignment after review.</p>
       <?php endif; ?>
       <a href="<?= e(base_url('/contact')) ?>">Contact student support</a>

@@ -109,11 +109,11 @@
         <h2 id="compare-courses">Compare the courses</h2>
         <div class="us-learning-grid">
           <?php foreach ($topic['courses'] as [$courseSlug, $courseName, $courseSummary]): ?>
-          <a class="us-learning-card" href="<?= e(base_url('/courses/' . $courseSlug)) ?>">
-            <h3><?= e($courseName) ?></h3>
+          <article class="us-learning-card">
+            <h3><a href="<?= e(base_url('/courses/' . $courseSlug)) ?>"><?= e($courseName) ?></a></h3>
             <p><?= e($courseSummary) ?></p>
-            <p>View the syllabus, duration, and fee.</p>
-          </a>
+            <p><a href="<?= e(base_url('/enrollment/international/' . $courseSlug)) ?>">Check cohort times and international fees</a></p>
+          </article>
           <?php endforeach; ?>
         </div>
       </section>
