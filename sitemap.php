@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/src/bootstrap.php';
 
+use TCM\Controllers\LocationController;
 use TCM\Core\Database;
 use TCM\Core\WorkshopData;
 use TCM\Services\DiwaliOffer;
@@ -23,20 +24,6 @@ $urls = [
     ['loc' => '/learn/spring-boot',     'changefreq' => 'monthly', 'priority' => '0.7'],
     ['loc' => '/learn/github-cicd',      'changefreq' => 'monthly', 'priority' => '0.7'],
     ['loc' => '/locations',              'changefreq' => 'monthly', 'priority' => '0.8'],
-    ['loc' => '/locations/chhattisgarh',  'changefreq' => 'monthly', 'priority' => '0.8'],
-    ['loc' => '/locations/bengaluru',     'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/mumbai',        'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/delhi-ncr',     'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/hyderabad',     'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/pune',          'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/chennai',       'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/kolkata',       'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/ahmedabad',     'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/bilaspur',      'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/nagpur',        'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/balaghat',      'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/raipur',        'changefreq' => 'monthly', 'priority' => '0.7'],
-    ['loc' => '/locations/durg',          'changefreq' => 'monthly', 'priority' => '0.7'],
     ['loc' => '/courses',                'changefreq' => 'weekly',  'priority' => '0.9'],
     ['loc' => '/online-coding-courses-usa', 'changefreq' => 'monthly', 'priority' => '0.7'],
     ['loc' => '/online-coding-courses-usa/python', 'changefreq' => 'monthly', 'priority' => '0.7'],
@@ -67,6 +54,10 @@ $urls = [
     ['loc' => '/course-information', 'changefreq' => 'monthly', 'priority' => '0.5'],
     ['loc' => '/sitemap',           'changefreq' => 'monthly', 'priority' => '0.3'],
 ];
+
+foreach (array_keys(LocationController::locations()) as $slug) {
+    $urls[] = ['loc' => '/locations/' . rawurlencode($slug), 'changefreq' => 'monthly', 'priority' => '0.7'];
+}
 
 if (DiwaliOffer::isActive()) {
     $urls[] = ['loc' => '/diwali-offer-2026', 'changefreq' => 'daily', 'priority' => '0.9'];
