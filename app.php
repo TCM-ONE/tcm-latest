@@ -357,6 +357,9 @@ $router->get('/courses/dsa-with-java', static fn () => Response::redirect('/cour
 // --------------------------------------------------------------------- //
 // Public Shareable Pages & Open Graph Previews (Workshops & Courses)
 // --------------------------------------------------------------------- //
+foreach (array_keys(\TCM\Core\GrowthGuideCatalog::all()) as $growthPath) {
+    $router->get($growthPath, [\TCM\Controllers\GrowthGuideController::class, 'show']);
+}
 $router->get('/learn', ['TCM\\Controllers\\LearnController', 'index']);
 $router->get('/learn/interview-preparation', ['TCM\\Controllers\\InterviewPrepController', 'index']);
 $router->get('/learn/{slug}', ['TCM\\Controllers\\LearnController', 'show']);
