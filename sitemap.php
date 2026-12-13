@@ -59,6 +59,9 @@ foreach (array_keys(LocationController::locations()) as $slug) {
     $urls[] = ['loc' => '/locations/' . rawurlencode($slug), 'changefreq' => 'monthly', 'priority' => '0.7'];
 }
 
+foreach (array_keys(\TCM\Core\GrowthGuideCatalog::all()) as $growthPath) {
+    $urls[] = ['loc' => $growthPath, 'changefreq' => 'monthly', 'priority' => '0.7'];
+}
 if (DiwaliOffer::isActive()) {
     $urls[] = ['loc' => '/diwali-offer-2026', 'changefreq' => 'daily', 'priority' => '0.9'];
 }

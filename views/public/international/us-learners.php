@@ -195,6 +195,11 @@
       </section>
       <?php endif; ?>
 
+      <?php if ($topicSlug === 'data-analysis'): ?>
+      <?php \TCM\Core\View::partial('public.growth.analytics-comparison', [
+          'market' => 'US', 'placement' => 'us_course_guide', 'sectionClass' => 'us-learning-section',
+      ]); ?>
+      <?php endif; ?>
       <section class="us-learning-section" aria-label="Browse TCM One courses">
         <h2>Compare the current online courses</h2>
         <p>Review available courses and contact admissions if you need help checking a course schedule from the United States.</p>
@@ -205,6 +210,9 @@
 
   <?php \TCM\Core\View::partial('partials.public-footer'); ?>
   <script src="<?= base_url('/assets/tcm-editorial.js?v=2.25') ?>"></script>
+  <?php if ($topicSlug === 'data-analysis'): ?>
+  <script src="<?= e(base_url('/assets/tcm-growth-tracking.js')) ?>" defer></script>
+  <?php endif; ?>
   <script src="<?= base_url('/assets/cai-assistant.js?v=2.18') ?>"></script>
 </body>
 </html>

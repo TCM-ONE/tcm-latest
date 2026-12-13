@@ -573,6 +573,11 @@
       </div>
     </section>
     <?php endif; ?>
+    <?php if ('/courses/' . $course['slug'] === \TCM\Core\GrowthGuideCatalog::ANALYTICS): ?>
+    <?php \TCM\Core\View::partial('public.growth.analytics-comparison', [
+        'market' => '', 'placement' => 'flagship_course', 'sectionClass' => 'container mt-4',
+    ]); ?>
+    <?php endif; ?>
   </main>
 
   <!-- Footer -->
@@ -1124,6 +1129,7 @@
 
   <!-- Scripts -->
   <script src="<?= base_url('/assets/tcm-editorial.js?v=2.27') ?>"></script>
+  <script src="<?= e(base_url('/assets/tcm-growth-tracking.js')) ?>" defer></script>
   <script src="<?= base_url('/assets/diwali-offer.js?v=3') ?>"></script>
   <script src="<?= base_url('/assets/cai-assistant.js?v=2.20') ?>"></script>
 </body>
