@@ -51,10 +51,26 @@ $schema = [
   <h2>Beginner Python and web development classes for Durg–Bhilai</h2>
   <p>If you are starting from scratch, <a href="/courses/python-programming-automation">Python Programming &amp; Automation</a> covers fundamentals and everyday scripting. If you want to create a website first, <a href="/courses/build-your-first-website">Build Your First Website</a> covers HTML and CSS. Both course pages show the prerequisites and fee for joining online from Durg or Bhilai.</p>
 </section>
+<section id="ai-training" aria-labelledby="local-ai-title">
+  <h2 id="local-ai-title">Beginner AI and machine learning classes for Durg–Bhilai</h2>
+  <p>Start with <a href="<?= $h(base_url('/courses/python-for-ai-ml')) ?>">Python for AI &amp; ML</a> if you need practice writing Python and working with data. If you’re ready to train a model, <a href="<?= $h(base_url('/courses/ai-machine-learning-fundamentals')) ?>">AI &amp; Machine Learning Fundamentals</a> covers regression, classification and model evaluation. Both cohorts are available live online from Durg and Bhilai.</p>
+  <p><a href="<?= $h(base_url('/locations/chhattisgarh') . '#ai-training') ?>">Compare AI learning paths in Chhattisgarh</a></p>
+</section>
 <?php elseif ($slug === 'raipur'): ?>
 <section>
   <h2>Live online full stack web development courses for Raipur learners</h2>
   <p>Choose <a href="/courses/full-stack-web-development">Full Stack Web Development (MERN)</a> to build an app with React, Node.js and MongoDB. If you mainly want to build user interfaces, compare <a href="/courses/frontend-development-with-react">Frontend Development with React</a>. Check the weekly batch timing and ask how your projects will be reviewed before enrolling.</p>
+</section>
+<section id="ai-training" aria-labelledby="local-ai-title">
+  <h2 id="local-ai-title">Live online AI courses for Raipur learners</h2>
+  <p>Choose <a href="<?= $h(base_url('/courses/ai-machine-learning-fundamentals')) ?>">AI &amp; Machine Learning Fundamentals</a> to train models with Python and evaluate their results. For work with AI assistants, compare <a href="<?= $h(base_url('/courses/prompt-engineering-generative-ai')) ?>">Prompt Engineering &amp; Generative AI</a> for practical prompting and workflow exercises.</p>
+  <p>To compare AI course fees, prerequisites and duration, open each syllabus. Confirm the next live batch time in IST with admissions before enrolling from Raipur.</p>
+  <p><a href="<?= $h(base_url('/locations/chhattisgarh') . '#ai-training') ?>">Compare all three AI learning paths</a></p>
+</section>
+<?php elseif ($slug === 'bilaspur'): ?>
+<section id="ai-training" aria-labelledby="local-ai-title">
+  <h2 id="local-ai-title">Online AI courses for Bilaspur learners</h2>
+  <p>TCM One’s AI and machine learning cohorts are available remotely from Bilaspur. Compare beginner Python, hands-on machine learning and prompt engineering in the <a href="<?= $h(base_url('/locations/chhattisgarh') . '#ai-training') ?>">Chhattisgarh AI course guide</a>. For classroom training, review the separate <a href="<?= $h(base_url('/partners/jmk-computer-education-center')) ?>">JMK partner profile</a> for its published programmes.</p>
 </section>
 <?php endif; ?>
 <section><h2>Who these programmes are for</h2><p><?= $h($location['audience']) ?> You can compare beginner-friendly options with more focused paths, check the prerequisites and choose a schedule that fits your current commitments. If you are unsure which course suits your starting point, contact the admissions team before enrolling.</p><div class="facts"><strong>What to expect</strong><ul><li>Live, instructor-led online sessions for scheduled cohorts</li><li>Guided projects and practice alongside course content</li><li>Remote access for learners in <?= $city ?> and nearby areas</li><li>Course-specific schedules, fees and support details published with each course</li></ul></div><p>TCM One is based in Waraseoni, Madhya Pradesh. These city pages describe remote programme availability and do not imply a physical classroom or branch in <?= $city ?>.</p></section>

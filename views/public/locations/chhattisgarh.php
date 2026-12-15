@@ -32,6 +32,34 @@ $schema = [
 <div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/locations">Learning locations</a> / Chhattisgarh</nav>
 <main id="main"><section class="hero" style="border:0"><div class="eyebrow">Live online learning · Chhattisgarh</div><h1>Online coding courses for learners across Chhattisgarh</h1><p>Join TCM One’s live online classes from Raipur, Bilaspur, Durg–Bhilai and other cities in the state. Compare Full Stack and frontend development, Python, data analytics, AI and DSA courses by curriculum, schedule and project work.</p><div class="actions"><a class="btn" href="/courses">Explore TCM One courses</a><a class="btn alt" href="/contact">Ask about a cohort</a><?php if (!empty($diwaliOfferActive)): ?><a class="btn alt" href="/diwali-offer-2026">Diwali 2026 course offers</a><?php endif; ?></div></section>
 <section><h2>Choose a learning path that fits</h2><p>TCM One programmes are delivered online, so learners can join from across Chhattisgarh without travelling to a TCM classroom. Review each course page for current fees, prerequisites, session timings and delivery details; programmes and schedules can change between cohorts.</p><div class="grid"><article class="card"><h3>Web development &amp; Full Stack</h3><p>Explore frontend, backend and application-building courses with guided practical work.</p><a href="/courses/full-stack-web-development">View Full Stack course →</a></article><article class="card"><h3>Data analytics</h3><p>Compare analytics training and tools covered in the current course outline.</p><a href="/courses/data-analytics-with-excel-sql-power-bi-python">View Data Analytics course →</a></article><article class="card"><h3>AI &amp; Machine Learning</h3><p>See the curriculum and prerequisites for introductory AI learning.</p><a href="/courses/ai-machine-learning-fundamentals">View AI course →</a></article><article class="card"><h3>DSA &amp; problem solving</h3><p>Review structured practice in data structures, algorithms and problem solving.</p><a href="/courses/dsa-problem-solving-java">View DSA course →</a></article></div></section>
+<section id="ai-training" aria-labelledby="ai-training-title">
+  <h2 id="ai-training-title">Live online AI and machine learning training in Chhattisgarh</h2>
+  <p>Join instructor-led training remotely from Raipur, Bilaspur, Durg–Bhilai or elsewhere in Chhattisgarh. Choose a course based on what you want to build and how much Python you know.</p>
+  <div class="grid">
+    <article class="card">
+      <h3>AI &amp; Machine Learning Fundamentals</h3>
+      <p>Learn to prepare data, train your first prediction model and check how well it works. The syllabus includes a linear regression exercise and a model-training capstone.</p>
+      <a href="<?= $h(base_url('/courses/ai-machine-learning-fundamentals')) ?>">View machine learning syllabus and fee</a>
+    </article>
+    <article class="card">
+      <h3>Prompt Engineering &amp; Generative AI</h3>
+      <p>Practise giving AI tools clear instructions for research, writing and structured outputs. Compare prompt examples and review the outputs against your goal.</p>
+      <a href="<?= $h(base_url('/courses/prompt-engineering-generative-ai')) ?>">View Generative AI syllabus and fee</a>
+    </article>
+    <article class="card">
+      <h3>Python for AI &amp; ML</h3>
+      <p>Build your Python foundation before training models. Practise working with arrays, tables and charts using NumPy, pandas and Matplotlib.</p>
+      <a href="<?= $h(base_url('/courses/python-for-ai-ml')) ?>">View Python syllabus and fee</a>
+    </article>
+    <article class="card">
+      <h3>Which AI course should I start with?</h3>
+      <p>Choose prompt engineering for work with AI assistants, Python if you are new to programming, or machine learning fundamentals if your goal is to train and evaluate models.</p>
+      <a href="<?= $h(base_url('/courses/tracks/ai-automation')) ?>">Compare all AI &amp; Automation courses</a>
+    </article>
+  </div>
+  <p>The course pages list the current fees, duration and completion requirements. Ask admissions about the next live batch in IST, instruction in English or Hindi, and the feedback included with your course.</p>
+  <a href="<?= $h(base_url('/contact')) ?>">Ask about AI batch timings</a>
+</section>
 <section><h2>Online technology learning across the state</h2><p>Whether you are studying in Raipur, Bilaspur, Durg, Bhilai or another part of Chhattisgarh, the online format makes TCM One’s scheduled cohorts accessible remotely. TCM One is based in Waraseoni, Madhya Pradesh; it does not currently claim a physical campus in Chhattisgarh. The Bilaspur campus is listed as upcoming.</p><div class="cities" aria-label="Chhattisgarh learning locations"><a href="/locations/bilaspur">Bilaspur</a><a href="/locations/raipur">Raipur</a><a href="/locations/durg">Durg &amp; Bhilai</a></div><p style="margin-top:16px">Read the local details for <a href="/locations/bilaspur">Bilaspur learners</a>, <a href="/locations/raipur">Raipur learners</a> and <a href="/locations/durg">Durg–Bhilai learners</a>.</p></section>
 <section><h2>Looking for classroom computer courses in Bilaspur?</h2><div class="note"><p><strong>JMK Computer Education Centre</strong> is listed on TCM One as an institutional partner in Ashok Nagar, Sarkanda, Bilaspur. Its partner profile lists local classroom programmes including ADCA, PGDCA, Tally Advanced, programming, typing, computer operator exam preparation, and spoken and legal English.</p><p>JMK’s local courses are separate from TCM One’s online courses. Contact JMK directly through its profile to confirm current batches, eligibility, fees and in-person availability. TCM One does not certify or guarantee outcomes for partner courses.</p><a href="/partners/jmk-computer-education-center">See JMK’s Bilaspur partner profile, courses, map and contact details →</a></div></section>
 <section>

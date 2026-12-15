@@ -54,6 +54,10 @@ $trackLabels = [
       <?php endif; ?>
     </section>
 
+    <?php if ($currentSlug === 'ai-automation'): ?>
+      <p>Joining from Raipur, Bilaspur or Durg–Bhilai? <a href="<?= e(base_url('/locations/chhattisgarh') . '#ai-training') ?>">Compare live online AI training for Chhattisgarh learners</a>.</p>
+    <?php endif; ?>
+
     <nav aria-label="Other course categories">
       <div class="course-track-eyebrow">Explore other categories</div>
       <div class="course-track-links" style="margin-top:14px">
