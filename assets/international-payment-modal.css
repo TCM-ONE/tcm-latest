@@ -72,3 +72,7 @@ body:has(.intl-payment[open]) { overflow: hidden; }
 .intl-payment-details dd { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; }
 .intl-payment-details dd span { min-width: 0; overflow-wrap: anywhere; font-weight: 650; }
 .intl-payment-body .intl-payment-file { width: 100%; min-width: 0; }
+
+.intl-payment-preview { width: min(480px, calc(100% - 24px)); }
+.intl-payment-preview .ps2-card { padding: 0; margin-bottom: 16px; }
+.intl-payment-preview .intl-payment-body > .tcm-btn { width: 100%; }

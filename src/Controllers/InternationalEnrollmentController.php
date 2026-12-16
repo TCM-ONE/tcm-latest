@@ -49,6 +49,23 @@ final class InternationalEnrollmentController extends Controller
             return;
         }
 
+        $base = DiwaliOffer::priceFor((string) $course['slug'], (float) $course['price']);
+        $category = (int) ($course['category_id'] ?? 0);
+        $amount = RegionalPricing::internationalCourseCharge($base, $category);
+        if (!$submitted && Request::string('preview') === 'payment') {
+            if (!RegionalPricing::usesInternationalCourseCheckout()) {
+                http_response_code(404);
+                return;
+            }
+
+            header('Content-Type: text/html; charset=UTF-8');
+            $this->view('partials/international-payment-instructions', [
+                'prePrice' => $amount,
+                'previewEstimate' => RegionalPricing::displayCharge($amount),
+            ], null);
+            return;
+        }
+
         $courseId = (int) $course['id'];
         $zones = DateTimeZone::listIdentifiers(DateTimeZone::ALL_WITH_BC);
         $suggestedCountry = !$submitted && RegionalPricing::isInternational() ? RegionalPricing::country() : '';
@@ -66,10 +83,7 @@ final class InternationalEnrollmentController extends Controller
             'timing' => $submitted ? Request::string('timing') : '',
             'discovery' => $submitted ? Request::string('discovery') : '',
         ];
-        $base = DiwaliOffer::priceFor((string) $course['slug'], (float) $course['price']);
-        $category = (int) ($course['category_id'] ?? 0);
         $pricingCurrency = in_array($fields['currency'], RegionalPricing::CURRENCIES, true) ? $fields['currency'] : 'INR';
-        $amount = RegionalPricing::internationalCourseCharge($base, $category);
         $batches = [];
         try {
             $availableBatches = Batch::listFor('course', $courseId);
