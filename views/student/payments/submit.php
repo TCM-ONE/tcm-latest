@@ -8,6 +8,11 @@ $prePrice = $transferDue ?? ($item ? (float)($item['price'] ?? 0) : 0);
 $preType     = $itemType ?: 'course';
 $preId       = $itemId   ?: 0;
 $enrollmentQuote ??= null;
+$residence = $enrollmentQuote['details']['Residence'] ?? '';
+$billingCountry = $enrollmentQuote['details']['Billing country'] ?? '';
+$showInternationalModal = $isPreFilled && $isBankTransfer && $preType === 'course'
+    && preg_match('/^[A-Z]{2}$/D', $residence) && preg_match('/^[A-Z]{2}$/D', $billingCountry)
+    && $residence !== 'IN' && $billingCountry !== 'IN';
 
 // Load payment settings (set by admin)
 $upiId      = Setting::get('payment_upi_id',      'thecodemunk@upi');
@@ -145,7 +150,28 @@ $waNumber   = Setting::get('whatsapp_number',      '919999999999');
 </div>
 <?php endif; ?>
 
+<?php if ($showInternationalModal): ?>
+<link rel="stylesheet" href="<?= e(base_url('/assets/international-payment-modal.css')) ?>">
+<script src="<?= e(base_url('/assets/international-payment-modal.js')) ?>" defer></script>
+<button type="button" class="tcm-btn intl-payment-open" id="intl-payment-open" aria-haspopup="dialog" aria-controls="intl-payment">
+    International Payment
+</button>
+<noscript><p>Enable JavaScript to open the international payment form.</p></noscript>
+<dialog id="intl-payment" class="intl-payment" aria-labelledby="intl-payment-title">
+    <header class="intl-payment-header">
+        <div>
+            <h2 id="intl-payment-title" tabindex="-1">International Payment</h2>
+            <p><?= e($item['title']) ?></p>
+        </div>
+        <button type="button" class="intl-payment-button intl-payment-close" data-close-payment aria-label="Close international payment">&times;</button>
+    </header>
+    <div class="intl-payment-body">
+        <?php \TCM\Core\View::partial('partials.international-payment-instructions', [
+            'prePrice' => $prePrice, 'billingCountry' => $billingCountry, 'courseSlug' => $item['slug'],
+        ]); ?>
+<?php else: ?>
 <div class="ps2-grid">
+<?php endif; ?>
 
 <!-- ═══ LEFT: FORM ═══ -->
 <form method="post" action="<?= base_url('/student/payments/submit') ?>"
@@ -206,8 +232,13 @@ $waNumber   = Setting::get('whatsapp_number',      '919999999999');
 
     <!-- Screenshot upload -->
     <div class="ps2-card">
+        <?php if ($showInternationalModal): ?>
+        <label class="ps2-label" for="ps2File">Payment receipt (required)</label>
+        <p id="intl-payment-file-types">JPG, PNG, WEBP or PDF. Up to 5 MB.</p>
+        <?php else: ?>
         <div class="ps2-label"><i class="bi bi-camera-fill"></i> Payment Screenshot <span style="color:#dc2626;font-weight:400;">*</span></div>
-        <div class="ps2-drop" id="ps2Drop" onclick="document.getElementById('ps2File').click()">
+        <?php endif; ?>
+        <div class="ps2-drop" id="ps2Drop" onclick="document.getElementById('ps2File').click()"<?= $showInternationalModal ? ' hidden' : '' ?>>
             <div id="ps2Placeholder">
                 <div class="ps2-drop-icon"><i class="bi bi-cloud-arrow-up-fill"></i></div>
                 <h4><u>Click to upload</u> or drag &amp; drop</h4>
@@ -225,7 +256,7 @@ $waNumber   = Setting::get('whatsapp_number',      '919999999999');
         </div>
         <input type="file" id="ps2File" name="screenshot"
                accept="image/jpeg,image/png,image/webp,application/pdf"
-               style="display:none;" required>
+               <?= $showInternationalModal ? 'class="tcm-input intl-payment-file" aria-describedby="intl-payment-file-types"' : 'style="display:none;"' ?> required>
     </div>
 
     <!-- Amount + Date -->
@@ -233,14 +264,14 @@ $waNumber   = Setting::get('whatsapp_number',      '919999999999');
         <div class="ps2-label"><i class="bi bi-receipt"></i> Payment Info</div>
         <div class="tcm-grid-2">
             <div class="tcm-field" style="margin-bottom:10px;">
-                <label>Amount Paid (₹) *</label>
+                <label<?= $showInternationalModal ? ' for="ps2Amount"' : '' ?>>Amount Paid (₹) *</label>
                 <input class="tcm-input" type="number" step="<?= $isBankTransfer ? '0.01' : '1' ?>" name="amount" id="ps2Amount"
                        value="<?= $prePrice > 0 ? ($isBankTransfer ? number_format($prePrice, 2, '.', '') : (int)$prePrice) : '' ?>" <?= $isBankTransfer ? 'readonly' : '' ?>
                        required placeholder="999" style="font-size:1rem;font-weight:700;">
             </div>
             <div class="tcm-field" style="margin-bottom:10px;">
-                <label>Payment Date *</label>
-                <input class="tcm-input" type="date" name="payment_date"
+                <label<?= $showInternationalModal ? ' for="intl-payment-date"' : '' ?>>Payment Date *</label>
+                <input class="tcm-input" type="date" name="payment_date"<?= $showInternationalModal ? ' id="intl-payment-date"' : '' ?>
                        value="<?= date('Y-m-d') ?>" required max="<?= date('Y-m-d') ?>">
             </div>
         </div>
@@ -273,7 +304,7 @@ $waNumber   = Setting::get('whatsapp_number',      '919999999999');
         </div>
         <?php endif; ?>
         <div class="tcm-field" style="margin-bottom:10px;">
-            <label>Transaction ID / UTR <span id="ps2RefReq" style="font-weight:400;color:#aaa;font-size:.75em;"><?= $isBankTransfer ? '(required)' : '(required for UPI)' ?></span></label>
+            <label<?= $showInternationalModal ? ' for="ps2Ref"' : '' ?>><?= $showInternationalModal ? 'Transaction reference / UTR' : 'Transaction ID / UTR' ?> <span id="ps2RefReq" style="font-weight:400;color:#aaa;font-size:.75em;"><?= $isBankTransfer ? '(required)' : '(required for UPI)' ?></span></label>
             <input class="tcm-input" name="transaction_ref" id="ps2Ref" maxlength="120" <?= $isBankTransfer ? 'required' : '' ?> placeholder="e.g. T2506161234ABCXYZ">
         </div>
         <div class="tcm-field" style="margin-bottom:10px;">
@@ -300,6 +331,10 @@ $waNumber   = Setting::get('whatsapp_number',      '919999999999');
     </p>
 </form>
 
+<?php if ($showInternationalModal): ?>
+    </div>
+</dialog>
+<?php else: ?>
 <!-- ═══ RIGHT: PAY TO ═══ -->
 <div>
     <div class="ps2-card" style="border-color:#d1fae5;background:#f9fffe;">
@@ -363,6 +398,7 @@ $waNumber   = Setting::get('whatsapp_number',      '919999999999');
 </div>
 
 </div><!-- end grid -->
+<?php endif; ?>
 </div><!-- end page -->
 
 <script>
@@ -378,6 +414,9 @@ $waNumber   = Setting::get('whatsapp_number',      '919999999999');
     function showFile(f) {
         if (!f) return;
         if (f.size > 5*1024*1024) { alert('Max 5MB'); file.value=''; return; }
+<?php if ($showInternationalModal): ?>
+        if (drop.hidden) return;
+<?php endif; ?>
         ph.style.display='none'; prev.style.display='block';
         drop.classList.add('done');
         if (f.type==='application/pdf') {
