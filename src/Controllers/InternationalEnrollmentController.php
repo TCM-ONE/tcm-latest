@@ -51,12 +51,13 @@ final class InternationalEnrollmentController extends Controller
 
         $courseId = (int) $course['id'];
         $zones = DateTimeZone::listIdentifiers(DateTimeZone::ALL_WITH_BC);
+        $suggestedCountry = !$submitted && RegionalPricing::isInternational() ? RegionalPricing::country() : '';
         $fields = [
             'name' => $submitted ? Request::string('name') : '',
             'email' => $submitted ? strtolower(Request::string('email')) : '',
             'phone' => $submitted ? Request::string('phone') : '',
-            'residence' => $submitted ? strtoupper(Request::string('residence')) : (RegionalPricing::isInternational() ? RegionalPricing::country() : ''),
-            'billing' => $submitted ? strtoupper(Request::string('billing')) : '',
+            'residence' => $submitted ? strtoupper(Request::string('residence')) : $suggestedCountry,
+            'billing' => $submitted ? strtoupper(Request::string('billing')) : $suggestedCountry,
             'currency' => $submitted ? Request::string('currency') : RegionalPricing::currency(),
             'timezone' => $submitted ? Request::string('timezone') : 'Asia/Kolkata',
             'batch' => $submitted ? Request::string('batch') : '',
@@ -105,6 +106,9 @@ final class InternationalEnrollmentController extends Controller
             }
             if (!$requestTiming && Request::string('reviewed_amount') !== number_format($amount, 2, '.', '')) {
                 $errors[] = 'The course fee changed. Review the updated INR total before continuing.';
+            }
+            if (!$requestTiming && in_array('IN', [$fields['residence'], $fields['billing']], true)) {
+                $errors[] = 'For payments from India, return to the course page and use the India checkout.';
             }
             if (!$requestTiming && ((string) env('INTL_BANK_ACCOUNT', '') === '' || !PaymentSubmission::supportsInternationalDetails())) {
                 $errors[] = 'Online bank instructions are unavailable. Contact admissions about payment before sending any funds.';
