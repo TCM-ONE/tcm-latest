@@ -75,7 +75,6 @@
           <?php foreach ($discoveryOptions as $source): ?><option <?= $fields['discovery'] === $source ? 'selected' : '' ?>><?= e($source) ?></option><?php endforeach; ?>
         </select></label>
       </div>
-      <p><a href="<?= e(base_url('/courses/' . rawurlencode($course['slug']))) ?>" id="enrollment-payu">Pay in INR with PayU</a></p>
       <p><a href="<?= e(base_url('/terms')) ?>">Terms and conditions</a> · <a href="<?= e(base_url('/privacy')) ?>">Privacy policy</a> · <a href="<?= e(base_url('/refund-policy')) ?>">Refund and cancellation policy</a></p>
       <label class="checkout-consent"><input type="checkbox" name="consent" value="1" required> I’ve reviewed the policies and understand that any payment is made in INR.</label>
       <button type="submit" class="checkout-button"><?= $canChooseCohort ? 'Continue' : 'Request a cohort time' ?></button>
@@ -90,13 +89,13 @@
       <p class="checkout-price" id="enrollment-inr-total" aria-live="polite">INR <?= e(number_format($amount, 2)) ?></p>
       <p id="enrollment-estimate" aria-live="polite"><?= $fields['currency'] !== 'INR' ? e($estimates[$fields['currency']] ?? '') : '' ?></p>
       <?php if ($canChooseCohort): ?>
-        <p>Sign in with the email above for bank details, the Remitly option where eligible, and receipt upload. Your bank may charge transfer fees. Admissions confirms payment and cohort assignment after review.</p>
+        <p>Your bank may apply conversion or transfer fees. Sign in with the email above to view transfer instructions and submit proof. Admissions confirms payment and cohort assignment after review.</p>
       <?php endif; ?>
       <a href="<?= e(base_url('/contact')) ?>">Contact student support</a>
     </aside>
   </div>
 </main>
 <script src="<?= e(base_url('/assets/tcm-editorial.js?v=2.26')) ?>" defer></script>
-<script src="<?= e(base_url('/assets/international-enrollment.js?v=4')) ?>" defer></script>
+<script src="<?= e(base_url('/assets/international-enrollment.js?v=3')) ?>" defer></script>
 </body>
 </html>

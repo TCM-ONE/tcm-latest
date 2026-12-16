@@ -49,41 +49,24 @@ final class InternationalEnrollmentController extends Controller
             return;
         }
 
-        $base = DiwaliOffer::priceFor((string) $course['slug'], (float) $course['price']);
-        $category = (int) ($course['category_id'] ?? 0);
-        $amount = RegionalPricing::internationalCourseCharge($base, $category);
-        if (!$submitted && Request::string('preview') === 'payment') {
-            if (!RegionalPricing::usesInternationalCourseCheckout()) {
-                http_response_code(404);
-                return;
-            }
-
-            header('Content-Type: text/html; charset=UTF-8');
-            $this->view('partials/international-payment-instructions', [
-                'prePrice' => $amount,
-                'previewEstimate' => RegionalPricing::displayCharge($amount),
-            ], null);
-            return;
-        }
-
         $courseId = (int) $course['id'];
         $zones = DateTimeZone::listIdentifiers(DateTimeZone::ALL_WITH_BC);
-        $suggestedCountry = !$submitted && RegionalPricing::isInternational() ? RegionalPricing::country() : '';
-        $displayCurrencies = array_diff(RegionalPricing::CURRENCIES, ['INR']);
-        $preferredCurrency = RegionalPricing::currency();
         $fields = [
             'name' => $submitted ? Request::string('name') : '',
             'email' => $submitted ? strtolower(Request::string('email')) : '',
             'phone' => $submitted ? Request::string('phone') : '',
-            'residence' => $submitted ? strtoupper(Request::string('residence')) : $suggestedCountry,
-            'billing' => $submitted ? strtoupper(Request::string('billing')) : $suggestedCountry,
-            'currency' => $submitted ? Request::string('currency') : ($preferredCurrency === 'INR' ? 'USD' : $preferredCurrency),
+            'residence' => $submitted ? strtoupper(Request::string('residence')) : (RegionalPricing::isInternational() ? RegionalPricing::country() : ''),
+            'billing' => $submitted ? strtoupper(Request::string('billing')) : '',
+            'currency' => $submitted ? Request::string('currency') : RegionalPricing::currency(),
             'timezone' => $submitted ? Request::string('timezone') : 'Asia/Kolkata',
             'batch' => $submitted ? Request::string('batch') : '',
             'timing' => $submitted ? Request::string('timing') : '',
             'discovery' => $submitted ? Request::string('discovery') : '',
         ];
+        $base = DiwaliOffer::priceFor((string) $course['slug'], (float) $course['price']);
+        $category = (int) ($course['category_id'] ?? 0);
         $pricingCurrency = in_array($fields['currency'], RegionalPricing::CURRENCIES, true) ? $fields['currency'] : 'INR';
+        $amount = RegionalPricing::internationalCourseCharge($base, $category);
         $batches = [];
         try {
             $availableBatches = Batch::listFor('course', $courseId);
@@ -122,12 +105,6 @@ final class InternationalEnrollmentController extends Controller
             }
             if (!$requestTiming && Request::string('reviewed_amount') !== number_format($amount, 2, '.', '')) {
                 $errors[] = 'The course fee changed. Review the updated INR total before continuing.';
-            }
-            if (!$requestTiming && in_array('IN', [$fields['residence'], $fields['billing']], true)) {
-                $errors[] = 'For payments from India, choose Pay in INR with PayU below.';
-            }
-            if (!$requestTiming && $fields['currency'] === 'INR') {
-                $errors[] = 'Choose Pay in INR with PayU below for INR checkout.';
             }
             if (!$requestTiming && ((string) env('INTL_BANK_ACCOUNT', '') === '' || !PaymentSubmission::supportsInternationalDetails())) {
                 $errors[] = 'Online bank instructions are unavailable. Contact admissions about payment before sending any funds.';
@@ -168,7 +145,7 @@ final class InternationalEnrollmentController extends Controller
 
         $estimates = [];
         $amounts = [];
-        foreach ($displayCurrencies as $currency) {
+        foreach (RegionalPricing::CURRENCIES as $currency) {
             $estimates[$currency] = RegionalPricing::displayInternationalCourse($base, $category, $currency);
             $amounts[$currency] = $amount;
         }

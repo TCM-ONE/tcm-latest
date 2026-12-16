@@ -110,13 +110,11 @@ final class PublicPaymentController extends Controller
             $itemId = (int) $course['id'];
             $resolvedSlug = (string) $course['slug'];
             $itemTitle = (string) $course['title'];
-            $amount = DiwaliOffer::priceFor($resolvedSlug, (float) $course['price']);
+            $baseAmount = DiwaliOffer::priceFor((string) $resolvedSlug, (float) $course['price']);
+            $amount = \TCM\Services\RegionalPricing::courseCharge($baseAmount, (int) ($course['category_id'] ?? 0));
         }
 
-        $requiresBankTransfer = $itemType === 'course'
-            ? \TCM\Services\RegionalPricing::usesInternationalCourseCheckout()
-            : \TCM\Services\RegionalPricing::isInternational();
-        if ($amount > 0 && $requiresBankTransfer) {
+        if ($amount > 0 && \TCM\Services\RegionalPricing::isInternational()) {
             $this->abortWithError('International checkout uses bank transfer. Open the payment instructions on the course or workshop page.');
         }
         if ($amount > 0 && $isInstallmentPlan && !\TCM\Services\RegionalPricing::allowsNewInstallments()) {
