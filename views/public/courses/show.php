@@ -134,14 +134,12 @@
   ?>
   <script type="application/ld+json"><?= json_encode($courseSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
   <script type="application/ld+json"><?= json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
-  <script>
-    gtag('event', 'course_view', {
-      course_slug: <?= json_encode((string) $course['slug']) ?>,
-      course_title: <?= json_encode((string) $course['title']) ?>,
-      value: <?= json_encode(\TCM\Services\RegionalPricing::courseCharge($price, (int) ($course['category_id'] ?? 0))) ?>,
-      currency: 'INR'
-    });
-  </script>
+  <script type="application/json" id="tcm-course-analytics"><?= json_encode([
+    'course_slug' => (string) $course['slug'],
+    'course_title' => (string) $course['title'],
+    'value' => \TCM\Services\RegionalPricing::courseCharge($price, (int) ($course['category_id'] ?? 0)),
+    'currency' => 'INR',
+  ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
 
   <style>
     html, body {
@@ -953,13 +951,20 @@
       }
     }
 
-    // Intercept Enroll click to open options modal (capturing phase)
+    function reportCourseCheckout(name) {
+      document.dispatchEvent(new CustomEvent('tcm:course-checkout', {
+        detail: { name: name, courseSlug: slugInput ? slugInput.value : '' }
+      }));
+    }
+
+    // Intercept Enroll click to open options modal (capturing phase).
     document.addEventListener('click', function (e) {
       var btn = e.target.closest('.tcm-trigger-course-enroll, .tcm-trigger-installment-modal');
       if (!btn) return;
       e.preventDefault();
       e.stopImmediatePropagation();
       openInstallmentModal();
+      reportCourseCheckout('course_checkout_started');
     }, true);
 
     if (closeBtn) closeBtn.addEventListener('click', closeInstModal);
@@ -1031,6 +1036,7 @@
         .then(function (res) { return res.json(); })
         .then(function (res) {
           if (res && res.success && res.data && res.data.action && res.data.params) {
+            reportCourseCheckout('course_checkout_initiated');
             if (feedback) {
               feedback.style.display = 'block';
               feedback.style.background = '#ECFDF5';
@@ -1116,7 +1122,7 @@
   </div>
 
   <!-- Scripts -->
-  <script src="<?= base_url('/assets/tcm-editorial.js?v=2.27') ?>"></script>
+  <script src="<?= base_url('/assets/tcm-editorial.js?v=2.28') ?>"></script>
   <script src="<?= base_url('/assets/diwali-offer.js?v=3') ?>"></script>
   <script src="<?= base_url('/assets/cai-assistant.js?v=2.20') ?>"></script>
 </body>

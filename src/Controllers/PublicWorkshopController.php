@@ -481,7 +481,7 @@ SVG;
         $appUrl = rtrim((string) config('app.url', 'https://thecodemunk.in'), '/');
         $canonicalUrl = $appUrl . '/courses/tracks/' . rawurlencode($slug);
         $this->view('public/courses/track', [
-            'title' => $tracks[$slug]['title'],
+            'title' => preg_replace('/ \| TCM One$/', '', $tracks[$slug]['title']) ?? $tracks[$slug]['title'],
             'description' => $tracks[$slug]['description'],
             'canonicalUrl' => $canonicalUrl,
             'socialTitle' => $tracks[$slug]['title'],

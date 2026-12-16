@@ -133,7 +133,7 @@
     try {
       if (typeof window.gtag === 'function') {
         var payload = data || {};
-        payload.page_location = window.location.href;
+        payload.page_location = payload.page_location || window.location.href;
         window.gtag('event', name, payload);
       }
     } catch (e) {}
@@ -232,7 +232,10 @@
     }
 
     function startAnalytics() {
-      if (window.__TCM_GA_STARTED) return;
+      if (window.__TCM_GA_STARTED) {
+        window.gtag('consent', 'update', { analytics_storage: 'granted' });
+        return;
+      }
       window.__TCM_GA_STARTED = true;
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
@@ -240,6 +243,12 @@
       window.gtag('consent', 'update', { analytics_storage: 'granted' });
       window.gtag('js', new Date());
       window.gtag('config', 'G-19F749QEBF');
+      var courseAnalytics = document.getElementById('tcm-course-analytics');
+      if (courseAnalytics) {
+        try {
+          trackConsentedEvent('course_view', JSON.parse(courseAnalytics.textContent));
+        } catch (e) {}
+      }
       var script = document.createElement('script');
       script.async = true;
       script.src = 'https://www.googletagmanager.com/gtag/js?id=G-19F749QEBF';
@@ -292,6 +301,31 @@
     if (consent && consent.analytics) startAnalytics();
     else if (!consent) showBanner();
     else revokeAnalytics();
+
+    function trackConsentedEvent(name, payload) {
+      var currentConsent = readConsent();
+      if (!currentConsent || currentConsent.analytics !== true) return;
+      payload.page_location = window.location.origin + window.location.pathname;
+      trackEvent(name, payload);
+    }
+
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest && event.target.closest('a[href]');
+      if (!link) return;
+
+      var href = link.getAttribute('href');
+      if (/^tel:/i.test(href)) {
+        trackConsentedEvent('phone_click', {});
+      } else if (/^https:\/\/(?:wa\.me|api\.whatsapp\.com)\//i.test(href)) {
+        trackConsentedEvent('whatsapp_click', {});
+      }
+    });
+
+    document.addEventListener('tcm:course-checkout', function (event) {
+      var checkout = event.detail;
+      if (!checkout || (checkout.name !== 'course_checkout_started' && checkout.name !== 'course_checkout_initiated')) return;
+      trackConsentedEvent(checkout.name, { course_slug: checkout.courseSlug });
+    });
   }
 
   /* ==========================================================================

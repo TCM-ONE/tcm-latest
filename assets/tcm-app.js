@@ -13,6 +13,8 @@
 (function () {
     "use strict";
 
+    var demoOnly = document.currentScript && document.currentScript.hasAttribute("data-tcm-demo-only");
+
     // Detect the application base path.
     // Priority: 1) window.TCM_BASE  2) <meta name="app-base">  3) auto-detect from script URL
     var BASE = (function () {
@@ -2079,6 +2081,11 @@
 
     /* ================= BOOT ============================================ */
     ready(function () {
+        if (demoOnly) {
+            wireDemoTriggers();
+            return;
+        }
+
         wireContactForm();
         wireAuthModal();
         wireAuthExtras();

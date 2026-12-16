@@ -69,23 +69,23 @@
             "name": "What partnership models does TCM One offer to colleges?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "TCM One offers two primary models: Referral Partnership with 15% commission on verified paid enrollments and Academic Partnership with a 40% Institute / 60% TCM One revenue share, subject to the approved policy."
+              "text": "TCM One offers two flexible models: the Referral Model (15% commission) with zero operational load where students learn online, and the Academic Partnership Model (40% Institute / 60% TCM One) where practical tracks are co-delivered for dedicated batches in your computer labs."
             }
           },
           {
             "@type": "Question",
-            "name": "How quickly can a partnership batch be launched?",
+            "name": "What is the typical lead time to initiate a cohort after MoU signing?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Following MoU signing and lab readiness verification, cohort onboarding typically completes within 7 to 14 days."
+              "text": "Following bilateral MoU signing and lab readiness verification, student portal provisioning, mentor briefing, and cohort launch typically complete within 7 to 14 business days."
             }
           },
           {
             "@type": "Question",
-            "name": "Does TCM One provide curriculum alignment and faculty training?",
+            "name": "Can the sessions be scheduled within our regular college timetable?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. TCM One provides complete outcome-focused curriculum, industry LMS access, Faculty Development Programs (FDP), continuous mentor support, and placement readiness drives."
+              "text": "Yes. We customize batch timings to match your timetable: weekday afternoon lab slots, dedicated Saturday morning cohorts, or intensive vacation bootcamps during semester breaks."
             }
           }
         ]
