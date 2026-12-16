@@ -63,7 +63,7 @@
     $duration = !empty($course['duration']) ? $course['duration'] : 'Confirm duration with admissions';
     $level = !empty($course['level']) ? ucfirst((string)$course['level']) : 'Beginner';
     $category = $course['category_name'] ?? $course['category'] ?? 'Engineering';
-    $isBankTransfer = $price > 0 && \TCM\Services\RegionalPricing::isInternational();
+    $isBankTransfer = $price > 0 && \TCM\Services\RegionalPricing::usesInternationalCourseCheckout();
     $internationalEnrollmentUrl = base_url('/enrollment/international/' . rawurlencode($course['slug']));
     $allowsNewInstallments = \TCM\Services\RegionalPricing::allowsNewInstallments();
     $isSeatBookingAvailable = $allowsNewInstallments && \TCM\Services\CourseSeatBooking::isAvailable((string) $course['slug']);
@@ -405,9 +405,9 @@
                 <?php if (str_starts_with($displayPrice, '≈ ')): ?>
                   <div class="tcm-course-usd">Estimated conversion · Payment in INR</div>
                 <?php endif; ?>
-                <?php if (\TCM\Services\RegionalPricing::isInternational() && $price > 0): ?>
+                <?php if ($isBankTransfer): ?>
                   <div class="tcm-course-usd" style="margin-top: 4px;">
-                    Bank transfer in INR · <?= e(\TCM\Services\RegionalPricing::formatInr(\TCM\Services\RegionalPricing::courseCharge($price, (int) ($course['category_id'] ?? 0)))) ?>
+                    Bank transfer in INR · <?= e(\TCM\Services\RegionalPricing::formatInr(\TCM\Services\RegionalPricing::internationalCourseCharge($price, (int) ($course['category_id'] ?? 0)))) ?>
                   </div>
                 <?php endif; ?>
                 <?php if ($isInstallmentEligible): ?>
@@ -470,10 +470,10 @@
               <div style="display: flex; flex-direction: column; gap: 10px;">
                 <?php if ($isBankTransfer): ?>
                 <a class="tcm-btn tcm-btn-primary" href="<?= e($internationalEnrollmentUrl) ?>" style="width: 100%; height: 50px;">
-                  Enroll Now — <?= e(\TCM\Services\RegionalPricing::displayCourse($price, (int) ($course['category_id'] ?? 0))) ?>
+                  International Payment
                 </a>
                 <?php else: ?>
-                <button type="button" class="tcm-btn tcm-btn-primary tcm-trigger-course-enroll" data-slug="<?= e($course['slug']) ?>" data-title="<?= e($course['title']) ?>" data-price="<?= \TCM\Services\RegionalPricing::courseCharge($price, (int) ($course['category_id'] ?? 0)) ?>" data-booking-available="<?= $isSeatBookingAvailable ? '1' : '0' ?>" data-booking-amount="<?= number_format($seatBookingAmount, 2, '.', '') ?>" style="width: 100%; height: 50px;">
+                <button type="button" class="tcm-btn tcm-btn-primary tcm-trigger-course-enroll" data-slug="<?= e($course['slug']) ?>" data-title="<?= e($course['title']) ?>" data-price="<?= $price ?>" data-booking-available="<?= $isSeatBookingAvailable ? '1' : '0' ?>" data-booking-amount="<?= number_format($seatBookingAmount, 2, '.', '') ?>" style="width: 100%; height: 50px;">
                   <span><?= $isSeatBookingAvailable ? 'Reserve Seat · ₹' . number_format($seatBookingAmount, 0) : 'Enroll Now — ' . \TCM\Services\RegionalPricing::displayCourse($price, (int) ($course['category_id'] ?? 0)) ?></span>
                   <svg class="arrow-icon" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                 </button>
@@ -536,9 +536,9 @@
                 <i class="bi bi-whatsapp"></i>
               </a>
               <?php if ($isBankTransfer): ?>
-              <a class="tcm-btn tcm-btn-primary tcm-sticky-bottom-btn" href="<?= e($internationalEnrollmentUrl) ?>" style="flex: 1; max-width: 190px; height: 38px; justify-content: center; font-size: 13px;">Enroll Now</a>
+              <a class="tcm-btn tcm-btn-primary tcm-sticky-bottom-btn" href="<?= e($internationalEnrollmentUrl) ?>" style="flex: 1; max-width: 190px; height: 38px; justify-content: center; font-size: 13px;">International Payment</a>
               <?php else: ?>
-              <button type="button" class="tcm-btn tcm-btn-primary tcm-sticky-bottom-btn tcm-trigger-course-enroll" data-slug="<?= e($course['slug']) ?>" data-title="<?= e($course['title']) ?>" data-price="<?= \TCM\Services\RegionalPricing::courseCharge($price, (int) ($course['category_id'] ?? 0)) ?>" data-booking-available="<?= $isSeatBookingAvailable ? '1' : '0' ?>" data-booking-amount="<?= number_format($seatBookingAmount, 2, '.', '') ?>" style="flex: 1; max-width: 190px; min-width: 0; padding: 0 12px; height: 38px; justify-content: center; font-size: 13px;">
+              <button type="button" class="tcm-btn tcm-btn-primary tcm-sticky-bottom-btn tcm-trigger-course-enroll" data-slug="<?= e($course['slug']) ?>" data-title="<?= e($course['title']) ?>" data-price="<?= $price ?>" data-booking-available="<?= $isSeatBookingAvailable ? '1' : '0' ?>" data-booking-amount="<?= number_format($seatBookingAmount, 2, '.', '') ?>" style="flex: 1; max-width: 190px; min-width: 0; padding: 0 12px; height: 38px; justify-content: center; font-size: 13px;">
                 <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="d-inline d-sm-none"><?= $isSeatBookingAvailable ? 'Book Seat · ₹1,000' : 'Enroll Now' ?></span><span class="d-none d-sm-inline"><?= $isSeatBookingAvailable ? 'Book Seat · ₹1,000' : 'Enroll Now · ' . \TCM\Services\RegionalPricing::displayCourse($price, (int) ($course['category_id'] ?? 0)) ?></span></span>
                 <svg class="arrow-icon" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0; width: 12px; height: 12px;"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
               </button>

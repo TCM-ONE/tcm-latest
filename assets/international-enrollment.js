@@ -4,6 +4,7 @@
   const currency = document.querySelector('#enrollment-currency');
   const estimate = document.querySelector('#enrollment-estimate');
   const form = document.querySelector('[data-international-enrollment]');
+  const payu = document.querySelector('#enrollment-payu');
 
   function track(name, extra = {}) {
     if (typeof window.gtag !== 'function') return;
@@ -32,6 +33,12 @@
     if (Array.from(timezone.options).some(option => option.value === detected)) timezone.value = detected;
   }
   timezone.addEventListener('change', formatBatches);
+  payu?.addEventListener('click', () => {
+    const base = document.querySelector('meta[name="app-base"]').content;
+    const path = new URL(base, window.location.origin).pathname;
+    const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = `tcm_currency=INR; Path=${path}; Max-Age=31536000; SameSite=Lax${secure}`;
+  });
   currency.addEventListener('change', () => {
     const { estimate: display, inr, inrLabel } = currency.selectedOptions[0].dataset;
     estimate.textContent = currency.value === 'INR' ? '' : display;
