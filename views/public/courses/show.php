@@ -234,6 +234,10 @@
     .course-booking-options small { color:var(--tcm-muted); font-size:11px; line-height:1.5; }
   </style>
   <link rel="stylesheet" href="<?= base_url('/assets/tcm-footer.css?v=1') ?>">
+  <?php if ($isBankTransfer): ?>
+  <link rel="stylesheet" href="<?= e(base_url('/assets/international-payment-modal.css?v=2')) ?>">
+  <script src="<?= e(base_url('/assets/international-payment-modal.js?v=2')) ?>" defer></script>
+  <?php endif; ?>
 </head>
 <body style="padding-bottom: 72px;">
 
@@ -469,8 +473,8 @@
 <!-- Actions -->
               <div style="display: flex; flex-direction: column; gap: 10px;">
                 <?php if ($isBankTransfer): ?>
-                <a class="tcm-btn tcm-btn-primary" href="<?= e($internationalEnrollmentUrl) ?>" style="width: 100%; height: 50px;">
-                  International Payment
+                <a class="tcm-btn tcm-btn-primary" href="<?= e($internationalEnrollmentUrl) ?>" data-open-payment aria-haspopup="dialog" aria-controls="intl-payment" style="width: 100%; height: 50px;">
+                  Enroll Now — <?= e($displayPrice) ?>
                 </a>
                 <?php else: ?>
                 <button type="button" class="tcm-btn tcm-btn-primary tcm-trigger-course-enroll" data-slug="<?= e($course['slug']) ?>" data-title="<?= e($course['title']) ?>" data-price="<?= $price ?>" data-booking-available="<?= $isSeatBookingAvailable ? '1' : '0' ?>" data-booking-amount="<?= number_format($seatBookingAmount, 2, '.', '') ?>" style="width: 100%; height: 50px;">
@@ -536,7 +540,7 @@
                 <i class="bi bi-whatsapp"></i>
               </a>
               <?php if ($isBankTransfer): ?>
-              <a class="tcm-btn tcm-btn-primary tcm-sticky-bottom-btn" href="<?= e($internationalEnrollmentUrl) ?>" style="flex: 1; max-width: 190px; height: 38px; justify-content: center; font-size: 13px;">International Payment</a>
+              <a class="tcm-btn tcm-btn-primary tcm-sticky-bottom-btn" href="<?= e($internationalEnrollmentUrl) ?>" data-open-payment aria-haspopup="dialog" aria-controls="intl-payment" style="flex: 1; max-width: 190px; height: 38px; justify-content: center; font-size: 13px;">Enroll Now</a>
               <?php else: ?>
               <button type="button" class="tcm-btn tcm-btn-primary tcm-sticky-bottom-btn tcm-trigger-course-enroll" data-slug="<?= e($course['slug']) ?>" data-title="<?= e($course['title']) ?>" data-price="<?= $price ?>" data-booking-available="<?= $isSeatBookingAvailable ? '1' : '0' ?>" data-booking-amount="<?= number_format($seatBookingAmount, 2, '.', '') ?>" style="flex: 1; max-width: 190px; min-width: 0; padding: 0 12px; height: 38px; justify-content: center; font-size: 13px;">
                 <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="d-inline d-sm-none"><?= $isSeatBookingAvailable ? 'Book Seat · ₹1,000' : 'Enroll Now' ?></span><span class="d-none d-sm-inline"><?= $isSeatBookingAvailable ? 'Book Seat · ₹1,000' : 'Enroll Now · ' . \TCM\Services\RegionalPricing::displayCourse($price, (int) ($course['category_id'] ?? 0)) ?></span></span>
@@ -565,6 +569,24 @@
     </section>
     <?php endif; ?>
   </main>
+
+  <?php if ($isBankTransfer): ?>
+  <dialog id="intl-payment" class="intl-payment intl-payment-preview" aria-labelledby="intl-payment-title">
+    <header class="intl-payment-header">
+      <div>
+        <h2 id="intl-payment-title" tabindex="-1">Payment details</h2>
+        <p><?= e($course['title']) ?></p>
+      </div>
+      <button type="button" class="intl-payment-button intl-payment-close" data-close-payment aria-label="Close payment details">&times;</button>
+    </header>
+    <div class="intl-payment-body">
+      <div data-payment-preview="<?= e($internationalEnrollmentUrl . '?preview=payment') ?>">
+        <p role="status">Loading bank details…</p>
+      </div>
+      <a class="tcm-btn intl-payment-open" href="<?= e($internationalEnrollmentUrl) ?>">Continue enrollment</a>
+    </div>
+  </dialog>
+  <?php endif; ?>
 
   <!-- Footer -->
   <?php \TCM\Core\View::partial('partials.public-footer'); ?>
