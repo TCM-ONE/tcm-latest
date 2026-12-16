@@ -60,6 +60,11 @@ final class RegionalPricing
         return !in_array(self::country(), ['', 'IN'], true);
     }
 
+    public static function usesInternationalCourseCheckout(): bool
+    {
+        return self::currency() !== 'INR';
+    }
+
     public static function allowsNewInstallments(): bool
     {
         // Use the same domestic fallback as course pricing when GeoIP is unavailable.
@@ -90,7 +95,7 @@ final class RegionalPricing
     public static function displayCourse(float $baseInr, int $categoryId = 0): string
     {
         $currency = self::currency();
-        return $baseInr > 0 && (self::isInternational() || $currency !== 'INR')
+        return $baseInr > 0 && $currency !== 'INR'
             ? self::displayInternationalCourse($baseInr, $categoryId, $currency)
             : self::displayCharge($baseInr, $currency);
     }

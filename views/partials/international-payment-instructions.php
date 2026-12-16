@@ -56,7 +56,7 @@ $canUseRemitly = $hasBankDetails && in_array($billingCountry, $remitlyCountries,
     </ol>
     <a class="tcm-btn intl-payment-open" href="https://www.remitly.com/<?= e(strtolower($billingCountry)) ?>/en" target="_blank" rel="noopener noreferrer">Open Remitly</a>
     <?php else: ?>
-    <p>Remitly course-fee payments are currently unavailable. <?= $hasBankDetails ? 'Use the bank transfer instructions above.' : 'Contact admissions for payment instructions.' ?></p>
+    <p>Remitly’s Send to a Business option is available for eligible course-fee transfers. <?= $hasBankDetails ? 'Use the bank transfer details above for this payment.' : 'Contact admissions for payment instructions.' ?></p>
     <?php endif; ?>
 </section>
 <h3>Submit your payment proof</h3>

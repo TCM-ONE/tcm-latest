@@ -443,6 +443,9 @@ final class PaymentController extends Controller
 
         $price = (float) ($item['price'] ?? 0);
         if ($type === 'course') {
+            if (!\TCM\Services\RegionalPricing::usesInternationalCourseCheckout()) {
+                return null;
+            }
             $price = \TCM\Services\DiwaliOffer::priceFor((string) $item['slug'], $price);
             return $price > 0 ? \TCM\Services\RegionalPricing::courseCharge($price, (int) ($item['category_id'] ?? 0)) : null;
         }

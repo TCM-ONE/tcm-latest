@@ -52,13 +52,15 @@ final class InternationalEnrollmentController extends Controller
         $courseId = (int) $course['id'];
         $zones = DateTimeZone::listIdentifiers(DateTimeZone::ALL_WITH_BC);
         $suggestedCountry = !$submitted && RegionalPricing::isInternational() ? RegionalPricing::country() : '';
+        $displayCurrencies = array_diff(RegionalPricing::CURRENCIES, ['INR']);
+        $preferredCurrency = RegionalPricing::currency();
         $fields = [
             'name' => $submitted ? Request::string('name') : '',
             'email' => $submitted ? strtolower(Request::string('email')) : '',
             'phone' => $submitted ? Request::string('phone') : '',
             'residence' => $submitted ? strtoupper(Request::string('residence')) : $suggestedCountry,
             'billing' => $submitted ? strtoupper(Request::string('billing')) : $suggestedCountry,
-            'currency' => $submitted ? Request::string('currency') : RegionalPricing::currency(),
+            'currency' => $submitted ? Request::string('currency') : ($preferredCurrency === 'INR' ? 'USD' : $preferredCurrency),
             'timezone' => $submitted ? Request::string('timezone') : 'Asia/Kolkata',
             'batch' => $submitted ? Request::string('batch') : '',
             'timing' => $submitted ? Request::string('timing') : '',
@@ -108,7 +110,10 @@ final class InternationalEnrollmentController extends Controller
                 $errors[] = 'The course fee changed. Review the updated INR total before continuing.';
             }
             if (!$requestTiming && in_array('IN', [$fields['residence'], $fields['billing']], true)) {
-                $errors[] = 'For payments from India, return to the course page and use the India checkout.';
+                $errors[] = 'For payments from India, choose Pay in INR with PayU below.';
+            }
+            if (!$requestTiming && $fields['currency'] === 'INR') {
+                $errors[] = 'Choose Pay in INR with PayU below for INR checkout.';
             }
             if (!$requestTiming && ((string) env('INTL_BANK_ACCOUNT', '') === '' || !PaymentSubmission::supportsInternationalDetails())) {
                 $errors[] = 'Online bank instructions are unavailable. Contact admissions about payment before sending any funds.';
@@ -149,7 +154,7 @@ final class InternationalEnrollmentController extends Controller
 
         $estimates = [];
         $amounts = [];
-        foreach (RegionalPricing::CURRENCIES as $currency) {
+        foreach ($displayCurrencies as $currency) {
             $estimates[$currency] = RegionalPricing::displayInternationalCourse($base, $category, $currency);
             $amounts[$currency] = $amount;
         }
