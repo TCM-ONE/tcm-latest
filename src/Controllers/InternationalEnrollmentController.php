@@ -138,6 +138,16 @@ final class InternationalEnrollmentController extends Controller
                     $display,
                     $details
                 );
+                // Capture the completed enrollment form before payment proof is submitted.
+                try {
+                    Lead::capture([
+                        'name' => $fields['name'], 'email' => $fields['email'], 'phone' => $phone,
+                        'interest_type' => 'course', 'interest_id' => $courseId, 'interest_title' => $course['title'],
+                        'source' => 'international-enrollment', 'message' => 'Enrollment form submitted — payment not yet verified.' . "\n" . InternationalEnrollmentQuote::notes($details),
+                    ]);
+                } catch (\Throwable $exception) {
+                    error_log('[International enrollment] Lead capture failed.');
+                }
                 redirect('/student/payments/submit?' . http_build_query(['type' => 'course', 'id' => $courseId, 'quote' => $quote]));
             }
             http_response_code(422);
