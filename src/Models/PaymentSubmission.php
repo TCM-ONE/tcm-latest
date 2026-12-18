@@ -82,13 +82,23 @@ final class PaymentSubmission extends Model
 
         $studentIdCol = $hasStudentId ? ', u.student_id' : '';
 
+        // Referral migration may not have been applied on older databases.
+        static $hasReferralId = null;
+        if ($hasReferralId === null) {
+            $hasReferralId = (bool) Database::scalar(
+                "SELECT COUNT(*) FROM information_schema.columns
+                 WHERE table_schema = DATABASE() AND table_name = 'users' AND column_name = 'referral_id'"
+            );
+        }
+        $referrerCodeCol = $hasReferralId ? 'ref_user.referral_id' : 'NULL';
+
         $sql = "SELECT ps.*, 
                 u.name AS student_name, 
                 u.email AS student_email{$studentIdCol},
                 ps.referral_code,
                 ps.referrer_id,
                 ref_user.name AS referrer_name,
-                ref_user.referral_id AS referrer_code
+                {$referrerCodeCol} AS referrer_code
                 FROM payment_submissions ps
                 JOIN users u ON u.id = ps.user_id
                 LEFT JOIN users ref_user ON ref_user.id = ps.referrer_id
