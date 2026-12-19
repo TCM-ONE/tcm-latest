@@ -2332,54 +2332,7 @@
       var inr = Number(course.price);
       var usd = Number(String(course.price_usd == null ? '' : course.price_usd).replace(/[$,]/g, '').trim());
       if (Number.isFinite(inr) && inr > 0) india.textContent = formatMoney(inr) + ' / course';
-      if (Number.isFinite(usd) && usd > 0) us.textContent = '≈ 
-    if (document.querySelector('[data-international-enrollment]')) {
-      wireCookieConsent();
-      return;
-    }
-    normalizeSiteLinks();
-    normalizeBrandLogos();
-    wireNavigation();
-    wireMobileQuickNav();
-    wireCookieConsent();
-    wireLanguageSelector();
-    wireCurrencySelector();
-    wireDemoModal();
-    hydrateHeroWorkshopDeck();
-    wirePlacementReportModal();
-    hydrateHomeCategoryTracks();
-    hydrateHomeCourses();
-    hydrateHomeInvestment();
-    initCourseCatalog();
-    wireWorkshopModal();
-    wireCourseEnrollModal();
-    wireBrochureModal();
-    wireContactForm();
-    wireInstitutionForm();
-    wireInstitutionCalculator();
-    wireCertificateModal();
-
-    // Check auth status
-    getJSON(apiUrl('/api/me'))
-      .then(function (res) {
-        if (res && res.success && res.data) {
-          window.TCM_USER = res.data;
-          if (res.data.authenticated) {
-            var authBtns = document.querySelectorAll('.tcm-auth-link');
-            authBtns.forEach(function (btn) {
-              btn.textContent = res.data.role === 'admin' ? 'Admin Panel' : 'My Dashboard';
-              btn.setAttribute('href', apiUrl(res.data.dashboard_url || '/student'));
-            });
-          }
-        }
-      })
-      .catch(function () {});
-  }
-
-  if (document.readyState !== 'loading') boot();
-  else document.addEventListener('DOMContentLoaded', boot);
-})();
- + usd.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' / course';
+      if (Number.isFinite(usd) && usd > 0) us.textContent = '≈ $' + usd.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' / course';
     }).catch(function() {});
   }
 
@@ -2400,6 +2353,7 @@
     wirePlacementReportModal();
     hydrateHomeCategoryTracks();
     hydrateHomeCourses();
+    hydrateHomeInvestment();
     initCourseCatalog();
     wireWorkshopModal();
     wireCourseEnrollModal();
