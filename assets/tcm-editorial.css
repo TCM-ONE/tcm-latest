@@ -3392,3 +3392,19 @@ textarea.tcm-form-input {
 @keyframes tcm-invest-growth { from { opacity:.4; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
 @media(max-width:600px) { .tcm-invest-grid { grid-template-columns:minmax(0,1fr); } }
 @media(prefers-reduced-motion:reduce) { .tcm-invest-section * { animation:none!important; transition:none!important; } }
+
+/* Investment cards: override global primary button foreground in every state. */
+.tcm-invest-us .tcm-btn.tcm-btn-primary,
+.tcm-invest-us .tcm-btn.tcm-btn-primary:visited,
+.tcm-invest-us .tcm-btn.tcm-btn-primary:hover,
+.tcm-invest-us .tcm-btn.tcm-btn-primary:active,
+.tcm-invest-us .tcm-btn.tcm-btn-primary:focus-visible { background:#fff; color:#141414!important; border-color:#fff; }
+.tcm-invest-in .tcm-btn.tcm-btn-primary,
+.tcm-invest-in .tcm-btn.tcm-btn-primary:visited,
+.tcm-invest-in .tcm-btn.tcm-btn-primary:hover,
+.tcm-invest-in .tcm-btn.tcm-btn-primary:active,
+.tcm-invest-in .tcm-btn.tcm-btn-primary:focus-visible { background:#a12518; color:#fff!important; border-color:#a12518; }
+.tcm-invest-card .tcm-btn i { color:inherit!important; }
+.tcm-invest-us .tcm-btn:focus-visible { outline:2px solid #fff; outline-offset:4px; }
+body.tcm-home-page .tcm-cookie-settings { position:static; display:block; margin:12px auto; }
+@media(max-width:600px) { .tcm-invest-art { height:94px; margin:12px 0; } .tcm-invest-card { padding:20px; } }
