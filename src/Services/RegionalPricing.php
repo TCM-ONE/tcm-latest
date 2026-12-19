@@ -84,7 +84,7 @@ final class RegionalPricing
 
     public static function courseCharge(float $baseInr, int $categoryId = 0): float
     {
-        return $baseInr > 0 && self::isInternational()
+        return $baseInr > 0 && (self::isInternational() || self::currency() !== 'INR')
             ? self::internationalCourseCharge($baseInr, $categoryId)
             : $baseInr;
     }
@@ -92,7 +92,7 @@ final class RegionalPricing
     public static function displayCourse(float $baseInr, int $categoryId = 0): string
     {
         $currency = self::currency();
-        return $baseInr > 0 && self::isInternational()
+        return $baseInr > 0 && (self::isInternational() || $currency !== 'INR')
             ? self::displayInternationalCourse($baseInr, $categoryId, $currency)
             : self::displayCharge($baseInr, $currency);
     }

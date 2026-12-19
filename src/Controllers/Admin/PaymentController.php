@@ -283,13 +283,14 @@ final class PaymentController extends Controller
     {
         Auth::require('admin');
 
+        $minAmount = Request::string('installment_min_amount', '5000.00');
         $data = [
-            'enabled'         => Request::bool('installment_enabled'),
-            'min_amount'      => Request::float('installment_min_amount', 5000.00),
+            'enabled'         => Request::string('installment_enabled') === '1',
+            'min_amount'      => is_numeric($minAmount) ? (float) $minAmount : 5000.00,
             'max_installments'=> Request::int('installment_max_installments', 3),
             'min_upfront_pct' => Request::int('installment_min_upfront_pct', 40),
             'interval_days'   => Request::int('installment_interval_days', 15),
-            'email_reminders' => Request::bool('installment_reminder_email_enabled'),
+            'email_reminders' => Request::string('installment_reminder_email_enabled') === '1',
         ];
 
         try {

@@ -572,7 +572,7 @@
   <?php if (!$isBankTransfer): ?>
   <?php
     $modalDisplayPrice = \TCM\Services\RegionalPricing::displayCourse($price, (int) ($course['category_id'] ?? 0));
-    $modalPayableInr = \TCM\Services\RegionalPricing::formatInr($price);
+    $modalPayableInr = \TCM\Services\RegionalPricing::formatInr(\TCM\Services\RegionalPricing::courseCharge($price, (int) ($course['category_id'] ?? 0)));
   ?>
   <!-- Course Enrollment Modal -->
   <div class="tcm-modal-overlay" id="tcmCourseModalOverlay" role="dialog" aria-modal="true" aria-labelledby="tcmCourseModalTitle">
@@ -590,7 +590,7 @@
       <fieldset id="tcmSeatBookingChoice" class="course-booking-options">
         <legend>Choose how you want to pay</legend>
         <label><input type="radio" name="course-payment-choice" value="seat_booking" checked><span><strong>Reserve your seat · ₹1,000 today</strong><small>Remaining balance due before the first class on 12 November 2026.</small></span></label>
-        <label><input type="radio" name="course-payment-choice" value="full"><span><strong>Pay full tuition · <?= e(\TCM\Services\RegionalPricing::formatInr($price)) ?></strong><small>Complete the course payment now.</small></span></label>
+        <label><input type="radio" name="course-payment-choice" value="full"><span><strong>Pay full tuition · <?= e($modalPayableInr) ?></strong><small>Complete the course payment now.</small></span></label>
       </fieldset>
       <?php endif; ?>
       <div id="tcmCourseFeedback" style="display: none;"></div>

@@ -35,19 +35,23 @@ final class Lead extends Model
         // 🔔 Notify admins about new lead (in-app + push)
         $name  = $data['name'] ?? 'Someone';
         $topic = $data['interest_title'] ?? ucfirst($data['interest_type'] ?? 'general');
-        Notification::ensureTable();
-        Notification::toAdmins(
-            '🎯 New Lead — ' . $name,
-            $name . ' is interested in ' . $topic . '. Review and follow up.',
-            '🎯',
-            base_url('/admin/leads')
-        );
-        FirebaseNotification::notifyAdmins(
-            '🎯 New Lead — ' . $name,
-            $name . ' is interested in ' . $topic . '. Review and follow up.',
-            ['tag' => 'lead-new'],
-            base_url('/admin/leads')
-        );
+        $title = '🎯 New Lead — ' . mb_substr((string) $name, 0, 120);
+        $body = $name . ' is interested in ' . $topic . '. Review and follow up.';
+        try {
+            Notification::ensureTable();
+            Notification::toAdmins($title, $body, '🎯', base_url('/admin/leads'));
+        } catch (\Throwable $exception) {
+            error_log('[Lead notification] In-app delivery failed.');
+        }
+        try {
+            if (!FirebaseNotification::notifyAdmins(
+                $title, $body, ['tag' => 'lead-new', 'lead_id' => (string) $id], base_url('/admin/leads')
+            )) {
+                error_log('[Lead notification] No push delivery confirmed.');
+            }
+        } catch (\Throwable $exception) {
+            error_log('[Lead notification] Push delivery failed.');
+        }
 
         return $id;
     }

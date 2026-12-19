@@ -142,6 +142,20 @@ final class PublicPaymentController extends Controller
             }
         }
 
+        // Notify admissions when a course checkout form has been submitted.
+        // Lead capture must never interrupt the existing payment flow.
+        if ($itemType === 'course') {
+            try {
+                \TCM\Models\Lead::capture([
+                    'user_id' => $userId, 'name' => $name, 'email' => $email, 'phone' => $phone,
+                    'interest_type' => 'course', 'interest_id' => $itemId, 'interest_title' => $itemTitle,
+                    'source' => 'course-checkout', 'message' => 'Checkout form submitted — payment not yet verified.',
+                ]);
+            } catch (\Throwable $exception) {
+                error_log('[Course checkout] Lead capture failed.');
+            }
+        }
+
         // Handle Free Registration (Amount <= 0) - Instant Confirmation without PayU Gateway
         if ($amount <= 0) {
             $orderNumber = Order::generateNumber();
