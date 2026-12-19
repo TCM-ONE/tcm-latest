@@ -9,7 +9,7 @@ final class ExchangeRates
     private const REFRESH_AFTER = 86400;
     private const RETRY_AFTER = 900;
     private const EXPIRE_AFTER = 604800;
-    private const URL = 'https://api.frankfurter.dev/v2/rates?base=INR&quotes=USD,AED,GBP,EUR,CAD,AUD';
+    private const URL = 'https://api.frankfurter.dev/v2/rates?base=INR&quotes=USD,AED,GBP,EUR,CAD,AUD,VND,SGD';
 
     private static ?array $rates = null;
 
@@ -81,6 +81,6 @@ final class ExchangeRates
             }
         }
 
-        return count($rates) === count(RegionalPricing::CURRENCIES) - 1 ? $rates : [];
+        return $rates;
     }
 }
