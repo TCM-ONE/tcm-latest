@@ -232,10 +232,34 @@
     .course-booking-options span { display:grid; gap:3px; }
     .course-booking-options strong { font-size:13px; line-height:1.4; }
     .course-booking-options small { color:var(--tcm-muted); font-size:11px; line-height:1.5; }
+
+    .cd-hero-actions { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 20px; }
+    .cd-hero-actions .tcm-btn { min-height:42px; padding:8px 16px; font-size:13px; justify-content:center; }
+    .cd-course-enrollment-bar { position:fixed; bottom:env(safe-area-inset-bottom, 0px); z-index:999; background:#fff; }
+    .cd-course-enrollment-bar .tcm-sticky-bottom-right { flex:1 1 auto; }
+    .cd-course-enrollment-bar .tcm-sticky-bottom-price-row { flex-wrap:wrap; }
+    .cd-course-enrollment-bar .cd-brochure-btn { padding:0 10px; min-width:38px; flex-shrink:0; }
+    body.cd-course-page .tcm-modal-overlay { z-index:1350; }
+    body.cd-course-page .tcm-cookie-settings { bottom:88px; }
+    @media (max-width:760px) {
+      .cd-course-enrollment-bar { bottom:calc(62px + env(safe-area-inset-bottom, 0px)); padding:8px 0; }
+      .cd-course-enrollment-bar .tcm-sticky-bottom-info { display:none; }
+      .cd-course-enrollment-bar .tcm-sticky-bottom-pricing { max-width:45%; }
+      .cd-course-enrollment-bar .tcm-sticky-bottom-price { font-size:15px!important; overflow-wrap:anywhere; }
+      .cd-course-enrollment-bar .tcm-sticky-bottom-orig { font-size:10px!important; }
+      .cd-course-enrollment-bar .tcm-sticky-bottom-actions { flex:1 1 auto; }
+      .cd-course-enrollment-bar .cd-brochure-label { display:none; }
+      .cd-course-enrollment-bar .tcm-btn-primary { min-width:0; padding:0 8px!important; }
+      .cd-course-enrollment-bar .tcm-btn-primary .arrow-icon { display:none; }
+      body.cd-course-page { padding-bottom:calc(154px + env(safe-area-inset-bottom, 0px))!important; }
+      body.cd-course-page .tcm-cookie-settings { bottom:calc(152px + env(safe-area-inset-bottom, 0px)); }
+      body.cd-course-page .tcm-cookie-consent { bottom:calc(152px + env(safe-area-inset-bottom, 0px)); }
+    }
+    @media (min-width:992px) { .cd-sticky-panel { align-self:start; } }
   </style>
   <link rel="stylesheet" href="<?= base_url('/assets/tcm-footer.css?v=1') ?>">
 </head>
-<body style="padding-bottom: 72px;">
+<body class="cd-course-page" style="padding-bottom: 72px;">
 
   <!-- Header Navigation & Mobile Drawer -->
   <?php \TCM\Core\View::partial('partials.public-header'); ?>
@@ -266,6 +290,15 @@
           <p class="tcm-lead" style="margin: 0 0 24px 0;">
             <?= e($course['subtitle'] ?: $course['description'] ?: '') ?>
           </p>
+
+          <div class="cd-hero-actions">
+            <?php if ($isBankTransfer): ?>
+              <a class="tcm-btn tcm-btn-primary" href="<?= e($internationalEnrollmentUrl) ?>">Enroll Now</a>
+            <?php else: ?>
+              <button type="button" class="tcm-btn tcm-btn-primary tcm-trigger-course-enroll" data-slug="<?= e($course['slug']) ?>" data-title="<?= e($course['title']) ?>" data-price="<?= \TCM\Services\RegionalPricing::courseCharge($price, (int) ($course['category_id'] ?? 0)) ?>" data-booking-available="<?= $isSeatBookingAvailable ? '1' : '0' ?>" data-booking-amount="<?= number_format($seatBookingAmount, 2, '.', '') ?>"><?= $isSeatBookingAvailable ? 'Reserve Seat' : 'Enroll Now' ?></button>
+            <?php endif; ?>
+            <button type="button" class="tcm-btn tcm-btn-outline tcm-trigger-brochure" data-slug="<?= e($course['slug']) ?>" data-title="<?= e($course['title']) ?>"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Download Brochure</button>
+          </div>
 
           <div style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; color: var(--tcm-muted); border-top: 1px solid var(--tcm-border); padding-top: 16px;">
             <div><i class="bi bi-clock"></i> <strong>Duration:</strong> <?= e($duration) ?></div>
@@ -512,43 +545,6 @@
       'certDesc'    => 'Earn official, verifiable credentials from TCM One and Cuboidsoft upon completing your lectures, practical coding assignments, and capstone project.',
     ]); ?>
 
-    <!-- Unified Sticky Bottom Enrollment Bar (Always Visible on Scroll) -->
-    <div class="tcm-sticky-bottom-bar" role="complementary" aria-label="Course Enrollment Bar">
-      <div class="tcm-container" style="padding-left: 12px; padding-right: 12px;">
-        <div class="tcm-sticky-bottom-inner" style="gap: 8px;">
-          <div class="tcm-sticky-bottom-info d-none d-md-flex">
-            <div class="tcm-sticky-bottom-title"><?= e($course['title']) ?></div>
-          </div>
-          <div class="tcm-sticky-bottom-right" style="gap: 8px; width: 100%; justify-content: space-between; min-width: 0;">
-            <div class="tcm-sticky-bottom-pricing" style="flex-shrink: 0;">
-              <div class="tcm-sticky-bottom-price-row">
-                <span class="tcm-sticky-bottom-price" style="font-size: 17px;" <?= $isDiwaliOffer ? 'data-diwali-price data-regular="' . $regularPrice . '"' : '' ?>><?= e(\TCM\Services\RegionalPricing::displayCourse($price, (int) ($course['category_id'] ?? 0))) ?></span>
-                <?php if ($origPrice > $price): ?>
-                  <span class="tcm-sticky-bottom-orig" style="font-size: 11px;" <?= $isDiwaliOffer ? 'data-diwali-original' : '' ?>><?= e(\TCM\Services\RegionalPricing::displayCourse($origPrice, (int) ($course['category_id'] ?? 0))) ?></span>
-                <?php endif; ?>
-              </div>
-              <div class="tcm-sticky-bottom-sub" style="font-size: 10px;">
-                <span><?= e($duration) ?> Cohort</span>
-              </div>
-            </div>
-            <div class="tcm-sticky-bottom-actions" style="gap: 6px; flex: 1; min-width: 0; justify-content: flex-end;">
-              <a href="https://wa.me/919238695500?text=<?= rawurlencode('Hello TCM One! I have questions regarding enrollment for ' . $course['title']) ?>" target="_blank" rel="noopener" class="tcm-btn tcm-btn-secondary tcm-sticky-bottom-btn" aria-label="Chat on WhatsApp" style="flex-shrink: 0; padding: 0; width: 36px; height: 38px; justify-content: center; min-width: 36px;">
-                <i class="bi bi-whatsapp"></i>
-              </a>
-              <?php if ($isBankTransfer): ?>
-              <a class="tcm-btn tcm-btn-primary tcm-sticky-bottom-btn" href="<?= e($internationalEnrollmentUrl) ?>" style="flex: 1; max-width: 190px; height: 38px; justify-content: center; font-size: 13px;">Enroll Now</a>
-              <?php else: ?>
-              <button type="button" class="tcm-btn tcm-btn-primary tcm-sticky-bottom-btn tcm-trigger-course-enroll" data-slug="<?= e($course['slug']) ?>" data-title="<?= e($course['title']) ?>" data-price="<?= \TCM\Services\RegionalPricing::courseCharge($price, (int) ($course['category_id'] ?? 0)) ?>" data-booking-available="<?= $isSeatBookingAvailable ? '1' : '0' ?>" data-booking-amount="<?= number_format($seatBookingAmount, 2, '.', '') ?>" style="flex: 1; max-width: 190px; min-width: 0; padding: 0 12px; height: 38px; justify-content: center; font-size: 13px;">
-                <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="d-inline d-sm-none"><?= $isSeatBookingAvailable ? 'Book Seat · ₹1,000' : 'Enroll Now' ?></span><span class="d-none d-sm-inline"><?= $isSeatBookingAvailable ? 'Book Seat · ₹1,000' : 'Enroll Now · ' . \TCM\Services\RegionalPricing::displayCourse($price, (int) ($course['category_id'] ?? 0)) ?></span></span>
-                <svg class="arrow-icon" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0; width: 12px; height: 12px;"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-              </button>
-              <?php endif; ?>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <section class="container mt-5" aria-labelledby="regional-learning-heading">
       <div class="border-top pt-4">
         <h2 id="regional-learning-heading" class="tcm-h3">Join online courses from Chhattisgarh</h2>
@@ -565,6 +561,43 @@
     </section>
     <?php endif; ?>
   </main>
+
+    <!-- Unified Sticky Bottom Enrollment Bar (Always Visible on Scroll) -->
+    <div class="tcm-sticky-bottom-bar cd-course-enrollment-bar" role="complementary" aria-label="Course Enrollment Bar">
+      <div class="tcm-container" style="padding-left: 12px; padding-right: 12px;">
+        <div class="tcm-sticky-bottom-inner" style="gap: 8px;">
+          <div class="tcm-sticky-bottom-info d-none d-md-flex">
+            <div class="tcm-sticky-bottom-title"><?= e($course['title']) ?></div>
+          </div>
+          <div class="tcm-sticky-bottom-right" style="gap: 8px; justify-content: space-between; min-width: 0;">
+            <div class="tcm-sticky-bottom-pricing" style="flex-shrink: 0;">
+              <div class="tcm-sticky-bottom-price-row">
+                <span class="tcm-sticky-bottom-price" style="font-size: 17px;" <?= $isDiwaliOffer ? 'data-diwali-price data-regular="' . $regularPrice . '"' : '' ?>><?= e(\TCM\Services\RegionalPricing::displayCourse($price, (int) ($course['category_id'] ?? 0))) ?></span>
+                <?php if ($origPrice > $price): ?>
+                  <span class="tcm-sticky-bottom-orig" style="font-size: 11px;" <?= $isDiwaliOffer ? 'data-diwali-original' : '' ?>><?= e(\TCM\Services\RegionalPricing::displayCourse($origPrice, (int) ($course['category_id'] ?? 0))) ?></span>
+                <?php endif; ?>
+              </div>
+              <div class="tcm-sticky-bottom-sub" style="font-size: 10px;">
+                <span><?= e($duration) ?> Cohort</span>
+              </div>
+            </div>
+            <div class="tcm-sticky-bottom-actions" style="gap: 6px; flex: 1; min-width: 0; justify-content: flex-end;">
+              <button type="button" class="tcm-btn tcm-btn-outline tcm-sticky-bottom-btn cd-brochure-btn tcm-trigger-brochure" data-slug="<?= e($course['slug']) ?>" data-title="<?= e($course['title']) ?>" aria-label="Download course brochure"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i><span class="cd-brochure-label">Brochure</span></button>
+              <?php if ($isBankTransfer): ?>
+              <a class="tcm-btn tcm-btn-primary tcm-sticky-bottom-btn" href="<?= e($internationalEnrollmentUrl) ?>" style="flex: 1; max-width: 190px; height: 38px; justify-content: center; font-size: 13px;">Enroll Now</a>
+              <?php else: ?>
+              <button type="button" class="tcm-btn tcm-btn-primary tcm-sticky-bottom-btn tcm-trigger-course-enroll" data-slug="<?= e($course['slug']) ?>" data-title="<?= e($course['title']) ?>" data-price="<?= \TCM\Services\RegionalPricing::courseCharge($price, (int) ($course['category_id'] ?? 0)) ?>" data-booking-available="<?= $isSeatBookingAvailable ? '1' : '0' ?>" data-booking-amount="<?= number_format($seatBookingAmount, 2, '.', '') ?>" style="flex: 1; max-width: 190px; min-width: 0; padding: 0 12px; height: 38px; justify-content: center; font-size: 13px;">
+                <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><span class="d-inline d-sm-none"><?= $isSeatBookingAvailable ? 'Book Seat · ₹1,000' : 'Enroll Now' ?></span><span class="d-none d-sm-inline"><?= $isSeatBookingAvailable ? 'Book Seat · ₹1,000' : 'Enroll Now · ' . \TCM\Services\RegionalPricing::displayCourse($price, (int) ($course['category_id'] ?? 0)) ?></span></span>
+                <svg class="arrow-icon" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0; width: 12px; height: 12px;"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+              </button>
+              <?php endif; ?>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
 
   <!-- Footer -->
   <?php \TCM\Core\View::partial('partials.public-footer'); ?>
