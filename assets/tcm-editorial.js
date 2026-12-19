@@ -295,7 +295,8 @@
     launcher.setAttribute('aria-label', 'Change cookie settings');
     launcher.textContent = 'Cookie settings';
     launcher.addEventListener('click', showBanner);
-    document.body.appendChild(launcher);
+    var homeFooter = document.body.classList.contains('tcm-home-page') && document.querySelector('footer.tcm-footer');
+    (homeFooter || document.body).appendChild(launcher);
 
     var consent = readConsent();
     if (consent && consent.analytics) startAnalytics();
@@ -2330,9 +2331,9 @@
       if (!res || !res.success || !res.data) return;
       var course = res.data;
       var inr = Number(course.price);
-      var usd = Number(String(course.price_usd == null ? '' : course.price_usd).replace(/[$,]/g, '').trim());
+      var usd = String(course.display_international_usd || '').trim();
       if (Number.isFinite(inr) && inr > 0) india.textContent = formatMoney(inr) + ' / course';
-      if (Number.isFinite(usd) && usd > 0) us.textContent = '≈ $' + usd.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' / course';
+      if (usd.indexOf(String.fromCharCode(36)) !== -1) us.textContent = usd + ' / course';
     }).catch(function() {});
   }
 
