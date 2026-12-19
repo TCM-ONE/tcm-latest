@@ -4,8 +4,8 @@ namespace TCM\Services;
 
 final class RegionalPricing
 {
-    public const CURRENCIES = ['INR', 'USD', 'AED', 'GBP', 'EUR', 'CAD', 'AUD'];
-    private const INTERNATIONAL_COURSE_MARKUP = 40;
+    public const CURRENCIES = ['INR', 'USD', 'AED', 'GBP', 'EUR', 'CAD', 'AUD', 'VND', 'SGD'];
+    private const INTERNATIONAL_COURSE_MARKUP = 35;
     private const EUROZONE = ['AT', 'BE', 'BG', 'HR', 'CY', 'EE', 'FI', 'FR', 'DE', 'GR', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PT', 'SK', 'SI', 'ES'];
 
     public static function currency(): string
@@ -25,6 +25,8 @@ final class RegionalPricing
             'GB' => 'GBP',
             'CA' => 'CAD',
             'AU' => 'AUD',
+            'VN' => 'VND',
+            'SG' => 'SGD',
             default => !self::isInternational() ? 'INR' :
                 (in_array(self::country(), self::EUROZONE, true) ? 'EUR' : 'USD'),
         };
@@ -90,7 +92,7 @@ final class RegionalPricing
     public static function displayCourse(float $baseInr, int $categoryId = 0): string
     {
         $currency = self::currency();
-        return $baseInr > 0 && (self::isInternational() || $currency !== 'INR')
+        return $baseInr > 0 && self::isInternational()
             ? self::displayInternationalCourse($baseInr, $categoryId, $currency)
             : self::displayCharge($baseInr, $currency);
     }
@@ -173,7 +175,7 @@ final class RegionalPricing
         }
 
         $prefix = $currency === 'USD' ? '$' : $currency . ' ';
-        return ($charge > 0 ? '≈ ' : '') . $prefix . number_format($charge * ($rate ?? 0), 2);
+        return ($charge > 0 ? '≈ ' : '') . $prefix . number_format($charge * ($rate ?? 0), $currency === 'VND' ? 0 : 2);
     }
 
     public static function formatInr(float $amount): string
