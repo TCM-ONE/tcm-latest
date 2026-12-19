@@ -1627,6 +1627,35 @@
   /* ==========================================================================
      HERO WORKSHOP SWIPEABLE STACKED DECK
      ========================================================================== */
+  function hydrateHeroWorkshopDeck() {
+    var stack = document.getElementById('heroDeckStack');
+    var dots = document.getElementById('heroDeckDots');
+    if (!stack || !dots) return;
+    getJSON(apiUrl('/api/workshops/featured')).then(function (res) {
+      if (!res || !res.success || !Array.isArray(res.data)) return;
+      var workshops = res.data.filter(function (w) { return w && w.slug && w.title && !w.is_sold_out; }).slice(0, 6);
+      if (!workshops.length) return;
+      stack.innerHTML = workshops.map(function (w, i) {
+        var state = ['is-active', 'is-next', 'is-next2'][i] || 'is-hidden';
+        return '<article class="tcm-deck-card ' + state + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + workshops.length + ': ' + esc(w.title) + '" aria-hidden="' + (i !== 0) + '">' +
+          '<div><div class="tcm-hero-card-tag">Featured Live Workshop</div><h3 class="tcm-hero-card-title">' + esc(w.title) + '</h3>' +
+          '<p class="tcm-hero-card-desc">' + esc(String(w.subtitle || w.description || '').replace(/<[^>]*>/g, '').slice(0, 220)) + '</p></div>' +
+          '<div><div class="tcm-hero-card-meta"><div class="tcm-hero-card-batch">' + esc(w.duration || 'Live Workshop') + '</div>' +
+          '<div class="tcm-hero-card-pricing"><span class="tcm-hero-card-price">' + esc(w.display_price || w.formatted_price || '') + '</span></div></div>' +
+          '<div class="tcm-hero-card-actions"><a class="tcm-btn tcm-btn-primary" href="' + esc(apiUrl('/workshops/' + encodeURIComponent(w.slug))) + '">View Workshop</a></div></div></article>';
+      }).join('');
+      dots.innerHTML = workshops.map(function (w, i) {
+        return '<button type="button" class="tcm-deck-dot' + (i === 0 ? ' is-active' : '') + '" data-index="' + i + '" aria-label="Go to slide ' + (i + 1) + '"></button>';
+      }).join('');
+      document.getElementById('heroDeckCounter').textContent = '1 / ' + workshops.length;
+      if (workshops.length > 1) {
+        document.getElementById('heroDeckPrevBtn').disabled = false;
+        document.getElementById('heroDeckNextBtn').disabled = false;
+        wireHeroWorkshopDeck();
+      }
+    }).catch(function () {});
+  }
+
   function wireHeroWorkshopDeck() {
     var deckWrapper = document.getElementById('heroWorkshopDeck');
     if (!deckWrapper) return;
@@ -2261,7 +2290,7 @@
     var pickers = document.querySelectorAll('.tcm-lang-picker');
     if (!pickers.length) return;
 
-    var codes = ['INR', 'USD', 'AED', 'GBP', 'EUR', 'CAD', 'AUD'];
+    var codes = ['INR', 'USD', 'AED', 'GBP', 'EUR', 'CAD', 'AUD', 'VND', 'SGD'];
     getJSON(apiUrl('/api/currency')).then(function (result) {
       var currency = result && result.data && result.data.currency;
       if (codes.indexOf(currency) === -1) return;
@@ -2271,14 +2300,16 @@
         select.className = 'tcm-currency-select notranslate';
         select.setAttribute('aria-label', 'Display currency');
         select.title = 'Display currency. Payments are in INR.';
+        var manual = document.cookie.split(';').some(function (c) { return c.trim().indexOf('tcm_currency=') === 0; });
+        select.add(new Option('Auto (' + currency + ')', 'auto', false, !manual));
         codes.forEach(function (code) {
-          select.add(new Option(code, code, false, code === currency));
+          select.add(new Option(code, code, false, manual && code === currency));
         });
         select.addEventListener('change', function () {
           var path = BASE ? BASE.replace(/\/+$/, '') + '/' : '/';
           var secure = window.location.protocol === 'https:' ? '; Secure' : '';
           document.cookie = 'tcm_currency=' + select.value + '; Path=' + path +
-            '; Max-Age=31536000; SameSite=Lax' + secure;
+            '; Max-Age=' + (select.value === 'auto' ? '0' : '31536000') + '; SameSite=Lax' + secure;
           trackEvent('currency_switch', { from_currency: currency, to_currency: select.value });
           window.location.reload();
         });
@@ -2303,7 +2334,7 @@
     wireLanguageSelector();
     wireCurrencySelector();
     wireDemoModal();
-    wireHeroWorkshopDeck();
+    hydrateHeroWorkshopDeck();
     wirePlacementReportModal();
     hydrateHomeCategoryTracks();
     hydrateHomeCourses();
