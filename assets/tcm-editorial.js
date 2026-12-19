@@ -2321,6 +2321,21 @@
   /* ==========================================================================
      GLOBAL BOOT
      ========================================================================== */
+
+  function hydrateHomeInvestment() {
+    var us = document.querySelector('[data-invest-us]');
+    var india = document.querySelector('[data-invest-in]');
+    if (!us || !india) return;
+    getJSON(apiUrl('/api/courses/data-analytics-with-excel-sql-power-bi-python')).then(function(res) {
+      if (!res || !res.success || !res.data) return;
+      var course = res.data;
+      var inr = Number(course.price);
+      var usd = Number(String(course.price_usd == null ? '' : course.price_usd).replace(/[$,]/g, '').trim());
+      if (Number.isFinite(inr) && inr > 0) india.textContent = formatMoney(inr) + ' / course';
+      if (Number.isFinite(usd) && usd > 0) us.textContent = '≈ $' + usd.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' / course';
+    }).catch(function() {});
+  }
+
   function boot() {
     if (document.querySelector('[data-international-enrollment]')) {
       wireCookieConsent();
@@ -2338,6 +2353,7 @@
     wirePlacementReportModal();
     hydrateHomeCategoryTracks();
     hydrateHomeCourses();
+    hydrateHomeInvestment();
     initCourseCatalog();
     wireWorkshopModal();
     wireCourseEnrollModal();

@@ -3366,3 +3366,29 @@ textarea.tcm-form-input {
   flex-direction: column;
   justify-content: center;
 }
+
+/* Homepage affordable learning editorial */
+.tcm-invest-section { border-top:1px solid var(--tcm-border); }
+.tcm-invest-section h2 { margin:8px 0 24px; }
+.tcm-invest-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.tcm-invest-card { display:flex; flex-direction:column; min-width:0; padding:clamp(20px,3vw,36px); border:1px solid var(--tcm-border); }
+.tcm-invest-us { background:#141414; color:#fff; }
+.tcm-invest-in { background:#fff; color:#171715; }
+.tcm-invest-region { display:flex; align-items:center; gap:8px; font-size:11px; font-weight:600; letter-spacing:.12em; }
+.tcm-invest-region i { font-size:18px; }
+.tcm-invest-art { width:100%; height:120px; margin:18px 0; }
+.tcm-invest-card h3 { font-family:var(--tcm-font-display,Georgia,serif); font-size:clamp(30px,4vw,46px); font-weight:400; line-height:1.08; margin:0; color:inherit; }
+.tcm-invest-in h3 em { color:#a12518; }
+.tcm-invest-card p { font-size:14px; opacity:.75; margin:12px 0 20px; }
+.tcm-invest-price { border-top:1px solid #8885; padding:16px 0; font-size:clamp(22px,3vw,32px); font-weight:600; margin-top:auto; }
+.tcm-invest-card .tcm-btn { display:flex; justify-content:space-between; min-height:44px; }
+.tcm-invest-us .tcm-btn { background:#fff; color:#141414; border-color:#fff; }
+.tcm-invest-in .tcm-btn { background:#a12518; color:#fff; border-color:#a12518; }
+.tcm-invest-steam { animation:tcm-invest-steam 3s ease-in-out 3; }
+.tcm-invest-bars { transform-box:fill-box; transform-origin:bottom; animation:tcm-invest-bars 1.4s ease-out both; }
+.tcm-invest-growth { animation:tcm-invest-growth 2s ease-out both; }
+@keyframes tcm-invest-steam { 0%,100% { opacity:.4; transform:translateY(2px); } 50% { opacity:1; transform:translateY(-3px); } }
+@keyframes tcm-invest-bars { from { transform:scaleY(.15); } to { transform:scaleY(1); } }
+@keyframes tcm-invest-growth { from { opacity:.4; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+@media(max-width:600px) { .tcm-invest-grid { grid-template-columns:minmax(0,1fr); } }
+@media(prefers-reduced-motion:reduce) { .tcm-invest-section * { animation:none!important; transition:none!important; } }
