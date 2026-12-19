@@ -336,16 +336,46 @@
                 <span>Explore Courses</span>
                 <svg class="arrow-icon" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
               </a>
-              <a href="https://www.youtube.com/watch?v=KZwKFz-ZJDU" class="tcm-btn tcm-btn-secondary" id="hero-video-fallback">
-                <span>Play Video</span>
-                <svg class="arrow-icon" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-              </a>
-              <button type="button" class="tcm-btn tcm-btn-secondary" id="hero-video-toggle" aria-controls="hero-video-player" hidden>Play Video</button>
+              <a href="/workshops" class="tcm-btn tcm-btn-secondary">Explore Workshops</a>
             </div>
           </div>
 
-          <div class="tcm-hero-video" id="hero-video">
-            <iframe id="hero-video-player" src="https://www.youtube-nocookie.com/embed/KZwKFz-ZJDU?enablejsapi=1&amp;controls=0&amp;playsinline=1&amp;fs=0&amp;disablekb=1&amp;rel=0" title="Introduction to TCM One online coding courses" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <!-- Hero Visual: Concentric Line Pattern & Swipeable Workshop Card Deck -->
+          <div class="tcm-hero-visual" role="region" aria-roledescription="carousel" aria-label="Featured Live Cohorts &amp; Workshops">
+            <!-- Concentric Line Pattern Background (decorative) -->
+            <div class="tcm-line-pattern" aria-hidden="true" style="top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;pointer-events:none;">
+              <img src="./assets/tcm-line-pattern.svg" alt="" style="width:100%;height:100%;max-width:440px;opacity:0.35;">
+            </div>
+
+            <!-- Swipeable Stacked Workshop Deck Container -->
+            <div class="tcm-hero-deck-wrapper" id="heroWorkshopDeck">
+              <!-- Deck Topbar: Counter & Nav arrows -->
+              <div class="tcm-hero-deck-topbar">
+                <div class="tcm-hero-deck-controls">
+                  <span class="tcm-hero-deck-counter" id="heroDeckCounter">1 / 1</span>
+                  <div class="tcm-hero-deck-nav">
+                    <button type="button" class="tcm-deck-btn" id="heroDeckPrevBtn" disabled aria-label="Previous Workshop">
+                      <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M13 7H1M1 7L7 1M1 7L7 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+                    </button>
+                    <button type="button" class="tcm-deck-btn" id="heroDeckNextBtn" disabled aria-label="Next Workshop">
+                      <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stack of Interactive Cards -->
+              <div class="tcm-hero-deck-stack" id="heroDeckStack">
+                <article class="tcm-deck-card is-active"><div><div class="tcm-hero-card-tag">Live learning</div><h3 class="tcm-hero-card-title">Explore our workshops</h3><p class="tcm-hero-card-desc">Discover hands-on sessions and upcoming cohorts.</p></div><div><a class="tcm-btn tcm-btn-primary" href="/workshops">View Workshops</a></div></article>
+              </div>
+
+              <!-- Deck Footer: Progress Dots & Swipe Hint -->
+              <div class="tcm-hero-deck-footer">
+                <div class="tcm-hero-deck-dots" id="heroDeckDots">
+                </div>
+
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1763,8 +1793,7 @@
   </div>
 
   <!-- Client-side Scripts -->
-  <script src="./assets/tcm-editorial.js?v=2.28"></script>
+  <script src="./assets/tcm-editorial.js?v=2.29"></script>
   <script src="./assets/tcm-app.js?v=2.2.5" data-tcm-demo-only defer></script>
-  <script src="./assets/hero-video.js" defer></script>
 </body>
 </html>
