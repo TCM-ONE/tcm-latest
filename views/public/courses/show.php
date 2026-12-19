@@ -256,6 +256,17 @@
       body.cd-course-page .tcm-cookie-consent { bottom:calc(152px + env(safe-area-inset-bottom, 0px)); }
     }
     @media (min-width:992px) { .cd-sticky-panel { align-self:start; } }
+
+    .cd-location-guides { padding:clamp(24px,4vw,48px) 0; }
+    .cd-location-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .cd-location-card { min-width:0; border:1px solid var(--tcm-border,#deddd8); background:#fff; padding:clamp(18px,3vw,28px); }
+    .cd-location-card .tcm-h3 { font-size:clamp(18px,2vw,23px); line-height:1.3; margin:10px 0; letter-spacing:-.02em; }
+    .cd-location-card p { font-size:14px; line-height:1.7; color:var(--tcm-muted,#666); margin:0 0 12px; }
+    .cd-location-card p:last-child { margin-bottom:0; }
+    .cd-location-card a { color:#a12518; text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
+    .cd-location-icon { display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; background:#fbf3f2; color:#a12518; font-size:18px; }
+    body.cd-course-page .tcm-cookie-settings { position:static; display:block; margin:12px auto; }
+    @media(max-width:760px) { .cd-location-grid { grid-template-columns:minmax(0,1fr); gap:12px; } .cd-location-card { padding:18px; } }
   </style>
   <link rel="stylesheet" href="<?= base_url('/assets/tcm-footer.css?v=1') ?>">
 </head>
@@ -545,21 +556,23 @@
       'certDesc'    => 'Earn official, verifiable credentials from TCM One and Cuboidsoft upon completing your lectures, practical coding assignments, and capstone project.',
     ]); ?>
 
-    <section class="container mt-5" aria-labelledby="regional-learning-heading">
-      <div class="border-top pt-4">
+    <section class="cd-location-guides" aria-label="Regional and international learning information">
+      <div class="tcm-container cd-location-grid">
+      <article class="cd-location-card" aria-labelledby="regional-learning-heading">
+        <span class="cd-location-icon" aria-hidden="true"><i class="bi bi-geo-alt"></i></span>
         <h2 id="regional-learning-heading" class="tcm-h3">Join online courses from Chhattisgarh</h2>
         <p class="text-muted">TCM One’s online cohorts can be joined remotely from Chhattisgarh. Review the course schedule and format, or explore our <a href="/locations/chhattisgarh">Chhattisgarh learner guide</a> for city-specific information.</p>
-      </div>
-    </section>
+      </article>
     <?php if ($price > 0): ?>
-    <section class="container mt-4" aria-labelledby="international-learning-heading">
-      <div class="border-top pt-4">
+      <article class="cd-location-card" aria-labelledby="international-learning-heading">
+        <span class="cd-location-icon" aria-hidden="true"><i class="bi bi-globe2"></i></span>
         <h2 id="international-learning-heading" class="tcm-h3">Can I take this course from outside India?</h2>
         <p class="text-muted">Review the cohort time and teaching language before enrolling from abroad. The international enrollment page lets you request a time zone and review the applicable fee and payment options.</p>
         <p><a href="<?= e($internationalEnrollmentUrl) ?>">Review international enrollment</a> · <a href="<?= e(base_url('/online-coding-courses-usa')) ?>">Compare courses for U.S. learners</a></p>
+      </article>
+    <?php endif; ?>
       </div>
     </section>
-    <?php endif; ?>
   </main>
 
     <!-- Unified Sticky Bottom Enrollment Bar (Always Visible on Scroll) -->
