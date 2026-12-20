@@ -243,10 +243,11 @@
       window.gtag('consent', 'update', { analytics_storage: 'granted' });
       window.gtag('js', new Date());
       window.gtag('config', 'G-19F749QEBF');
-      var courseAnalytics = document.getElementById('tcm-course-analytics');
-      if (courseAnalytics) {
+      var pageAnalytics = document.getElementById('tcm-course-analytics') || document.getElementById('tcm-workshop-analytics');
+      if (pageAnalytics) {
         try {
-          trackConsentedEvent('course_view', JSON.parse(courseAnalytics.textContent));
+          var viewEvent = pageAnalytics.id === 'tcm-workshop-analytics' ? 'workshop_view' : 'course_view';
+          trackConsentedEvent(viewEvent, JSON.parse(pageAnalytics.textContent));
         } catch (e) {}
       }
       var script = document.createElement('script');
