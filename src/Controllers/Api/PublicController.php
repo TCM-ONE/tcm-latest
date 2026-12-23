@@ -105,6 +105,7 @@ final class PublicController extends Controller
         $course['price_usd'] = usd_price(RegionalPricing::internationalCourseCharge((float) ($course['price'] ?? 0), (int) ($course['category_id'] ?? 0)));
         $course['original_price_usd'] = usd_price(RegionalPricing::internationalCourseCharge((float) ($course['original_price'] ?? 0), (int) ($course['category_id'] ?? 0)));
         $course['display_price'] = RegionalPricing::displayCourse((float) ($course['price'] ?? 0), (int) ($course['category_id'] ?? 0));
+        $course['display_international_usd'] = RegionalPricing::displayInternationalCourse((float) ($course['price'] ?? 0), (int) ($course['category_id'] ?? 0), 'USD');
         $course['display_original_price'] = RegionalPricing::displayCourse((float) ($course['original_price'] ?? 0), (int) ($course['category_id'] ?? 0));
         $course['curriculum']       = Course::curriculum((int) $course['id']);
         $course['reviews'] = Database::all(
