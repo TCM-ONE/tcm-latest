@@ -336,132 +336,20 @@
                 <span>Explore Courses</span>
                 <svg class="arrow-icon" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
               </a>
-              <a href="/workshops" class="tcm-btn tcm-btn-secondary">Explore Workshops</a>
+              <a href="https://www.youtube.com/watch?v=KZwKFz-ZJDU" class="tcm-btn tcm-btn-secondary" id="hero-video-fallback">
+                <span>Play Video</span>
+                <svg class="arrow-icon" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+              </a>
+              <button type="button" class="tcm-btn tcm-btn-secondary" id="hero-video-toggle" aria-controls="hero-video-player" hidden>Play Video</button>
             </div>
           </div>
 
-          <!-- Hero Visual: Concentric Line Pattern & Swipeable Workshop Card Deck -->
-          <div class="tcm-hero-visual" role="region" aria-roledescription="carousel" aria-label="Featured Live Cohorts &amp; Workshops">
-            <!-- Concentric Line Pattern Background (decorative) -->
-            <div class="tcm-line-pattern" aria-hidden="true" style="top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;pointer-events:none;">
-              <img src="./assets/tcm-line-pattern.svg" alt="" style="width:100%;height:100%;max-width:440px;opacity:0.35;">
-            </div>
-
-            <!-- Swipeable Stacked Workshop Deck Container -->
-            <div class="tcm-hero-deck-wrapper" id="heroWorkshopDeck">
-              <!-- Deck Topbar: Counter & Nav arrows -->
-              <div class="tcm-hero-deck-topbar">
-                <div class="tcm-hero-deck-controls">
-                  <span class="tcm-hero-deck-counter" id="heroDeckCounter">1 / 1</span>
-                  <div class="tcm-hero-deck-nav">
-                    <button type="button" class="tcm-deck-btn" id="heroDeckPrevBtn" disabled aria-label="Previous Workshop">
-                      <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M13 7H1M1 7L7 1M1 7L7 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
-                    </button>
-                    <button type="button" class="tcm-deck-btn" id="heroDeckNextBtn" disabled aria-label="Next Workshop">
-                      <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Stack of Interactive Cards -->
-              <div class="tcm-hero-deck-stack" id="heroDeckStack">
-                <article class="tcm-deck-card is-active"><div><div class="tcm-hero-card-tag">Live learning</div><h3 class="tcm-hero-card-title">Explore our workshops</h3><p class="tcm-hero-card-desc">Discover hands-on sessions and upcoming cohorts.</p></div><div><a class="tcm-btn tcm-btn-primary" href="/workshops">View Workshops</a></div></article>
-              </div>
-
-              <!-- Deck Footer: Progress Dots & Swipe Hint -->
-              <div class="tcm-hero-deck-footer">
-                <div class="tcm-hero-deck-dots" id="heroDeckDots">
-                </div>
-
-              </div>
-            </div>
+          <div class="tcm-hero-video" id="hero-video">
+            <iframe id="hero-video-player" src="https://www.youtube-nocookie.com/embed/KZwKFz-ZJDU?enablejsapi=1&amp;controls=0&amp;playsinline=1&amp;fs=0&amp;disablekb=1&amp;rel=0" title="Introduction to TCM One online coding courses" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Global visitor reach: aggregate analytics snapshot, not enrollment counts -->
-    <section class="tcm-section" id="global-community" aria-labelledby="global-community-title" style="border-top:1px solid var(--tcm-border);">
-      <div class="tcm-container">
-        <div class="tcm-eyebrow"><i class="bi bi-globe2" aria-hidden="true"></i> OUR GLOBAL REACH</div>
-        <h2 class="tcm-h2" id="global-community-title" style="margin:8px 0 12px;">Connecting learners across borders.</h2>
-        <p class="tcm-lead" style="max-width:760px; margin:0 0 24px;">People from Vietnam, India and around the world are exploring TCM One. Join live online learning in English or Hindi and ask us about a batch that fits your time zone.</p>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:12px;">
-          <article style="padding:18px; border:1px solid var(--tcm-border); background:#fbf3f2; border-top:3px solid #a12518; min-width:0;">
-            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;"><span aria-hidden="true" style="font-size:26px; line-height:1;"><i class="bi bi-geo-alt" style="color:#a12518"></i></span><strong style="font-size:15px;">Vietnam</strong></div>
-            <p style="font-size:13px; color:var(--tcm-muted); line-height:1.65; overflow-wrap:anywhere; margin:0;">Da Nang · Ho Chi Minh City</p>
-            <p style="font-size:12px; margin:10px 0 0; color:#a12518; font-weight:600;">Welcome to our visitors from Vietnam.</p>
-          </article>
-          <article style="padding:18px; border:1px solid var(--tcm-border); background:var(--tcm-surface); min-width:0;">
-            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;"><span aria-hidden="true" style="font-size:26px; line-height:1;"><i class="bi bi-globe-americas" style="color:#a12518"></i></span><strong style="font-size:15px;">United States</strong></div>
-            <p style="font-size:13px; color:var(--tcm-muted); line-height:1.65; overflow-wrap:anywhere; margin:0;">Las Vegas Valley · Prineville · Springfield · Burlington · Florence · Forest City · Fort Worth · Gallatin</p>
-          </article>
-          <article style="padding:18px; border:1px solid var(--tcm-border); background:var(--tcm-surface); min-width:0;">
-            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;"><span aria-hidden="true" style="font-size:26px; line-height:1;"><i class="bi bi-globe-europe-africa" style="color:#a12518"></i></span><strong style="font-size:15px;">Bosnia and Herzegovina</strong></div>
-            <p style="font-size:13px; color:var(--tcm-muted); line-height:1.65; overflow-wrap:anywhere; margin:0;">Bijeljina</p>
-          </article>
-          <article style="padding:18px; border:1px solid var(--tcm-border); background:var(--tcm-surface); min-width:0;">
-            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;"><span aria-hidden="true" style="font-size:26px; line-height:1;"><i class="bi bi-globe-europe-africa" style="color:#a12518"></i></span><strong style="font-size:15px;">Ireland</strong></div>
-            <p style="font-size:13px; color:var(--tcm-muted); line-height:1.65; overflow-wrap:anywhere; margin:0;">Dublin</p>
-          </article>
-          <article style="padding:18px; border:1px solid var(--tcm-border); background:var(--tcm-surface); min-width:0;">
-            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;"><span aria-hidden="true" style="font-size:26px; line-height:1;"><i class="bi bi-globe-europe-africa" style="color:#a12518"></i></span><strong style="font-size:15px;">Spain</strong></div>
-            <p style="font-size:13px; color:var(--tcm-muted); line-height:1.65; overflow-wrap:anywhere; margin:0;">Lleida</p>
-          </article>
-          <article style="padding:18px; border:1px solid var(--tcm-border); background:var(--tcm-surface); min-width:0;">
-            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;"><span aria-hidden="true" style="font-size:26px; line-height:1;"><i class="bi bi-globe-europe-africa" style="color:#a12518"></i></span><strong style="font-size:15px;">Sweden</strong></div>
-            <p style="font-size:13px; color:var(--tcm-muted); line-height:1.65; overflow-wrap:anywhere; margin:0;">Sundbyberg</p>
-          </article>
-          <article style="padding:18px; border:1px solid var(--tcm-border); background:var(--tcm-surface); min-width:0;">
-            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;"><span aria-hidden="true" style="font-size:26px; line-height:1;"><i class="bi bi-globe-asia-australia" style="color:#a12518"></i></span><strong style="font-size:15px;">Taiwan</strong></div>
-            <p style="font-size:13px; color:var(--tcm-muted); line-height:1.65; overflow-wrap:anywhere; margin:0;">Dayuan District</p>
-          </article>
-          <article style="padding:18px; border:1px solid var(--tcm-border); background:var(--tcm-surface); min-width:0;">
-            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;"><span aria-hidden="true" style="font-size:26px; line-height:1;"><i class="bi bi-geo-alt" style="color:#a12518"></i></span><strong style="font-size:15px;">India</strong></div>
-            <p style="font-size:13px; color:var(--tcm-muted); margin:0 0 8px;">Raipur · Mumbai · Bengaluru · Jaipur · and more</p>
-            <details><summary style="cursor:pointer; font-size:13px; font-weight:600;">View all recorded Indian cities</summary><p style="font-size:12px; color:var(--tcm-muted); line-height:1.7; overflow-wrap:anywhere; margin:10px 0 0;">Raipur · Jaipur · Mumbai · Indore · Bengaluru · Durg · Hyderabad · Jabalpur · Bhubaneswar · Chennai · Nagpur · New Delhi · Agra · Ahmedabad · Bharatpur · Bhilai · Gurugram · Bhopal · Mahuva · Munpalle · Purena · Ranchi · Rewa · Salem · Waraseoni · Agartala · Amritsar · Balasore · Bardhaman · Bhadohi Nagar Palika · Chandigarh · Chandragiri · Coimbatore · Hosur · Katni · Lucknow · Moradabad · Mysuru · Nanded · Nashik · Nellore · Panipat · Pimpri-Chinchwad · Prayagraj · Pune · Sahibzada Ajit Singh Nagar · Shimla · Shivamogga</p></details>
-          </article>
-        </div>
-        <p style="font-size:11px; color:var(--tcm-muted); margin:16px 0 0;">Locations based on aggregate website visits recorded by Google Analytics over the 30-day reporting window ending 19 December 2026. Visitor locations are approximate and do not represent confirmed enrollments.</p>
-        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;"><a class="tcm-btn tcm-btn-primary" href="/courses">Explore Courses</a><a class="tcm-btn tcm-btn-secondary" href="/contact?source=global-learning">Ask About Class Timings</a></div>
-      </div>
-    </section>
-
-    <section class="tcm-section tcm-invest-section" aria-labelledby="invest-title">
-      <div class="tcm-container">
-        <div class="tcm-eyebrow">TCM ONE — INVEST IN YOURSELF</div>
-        <h2 class="tcm-h2" id="invest-title">Small investment. <span class="font-editorial-serif">Big career moves.</span></h2>
-        <div class="tcm-invest-grid">
-          <article class="tcm-invest-card tcm-invest-us">
-            <div class="tcm-invest-region"><i class="bi bi-globe-americas" aria-hidden="true"></i> UNITED STATES</div>
-            <svg class="tcm-invest-art" viewBox="0 0 280 110" aria-hidden="true" focusable="false" fill="none">
-              <g stroke="#d1c5b5" stroke-width="1.5"><path d="M36 34H99L91 96H45Z" fill="#8d7964"/><rect x="32" y="26" width="71" height="9" rx="2" fill="#c9bcab"/><path d="M43 52H93L89 75H46Z" fill="#ded4c8"/><path class="tcm-invest-steam" d="M51 18Q43 10 53 2M68 18Q60 10 70 2M85 18Q77 10 87 2" stroke-linecap="round"/></g>
-              <path d="M119 61H151M144 54L151 61L144 68" stroke="#888" stroke-width="1.5"/>
-              <g transform="translate(168 25)"><rect width="90" height="65" rx="4" fill="#272727" stroke="#999"/><path d="M9 54H81M9 54V10" stroke="#777"/><g class="tcm-invest-bars" fill="#b94739"><rect x="17" y="37" width="12" height="17"/><rect x="34" y="28" width="12" height="26"/><rect x="51" y="18" width="12" height="36"/><rect x="68" y="8" width="12" height="46"/></g><path d="M-9 68H99L94 74H-4Z" fill="#aaa"/></g>
-            </svg>
-            <h3>Less coffee.<br>More possibilities.</h3>
-            <p>Learn Data Analytics.</p>
-            <div class="tcm-invest-price" data-invest-us>View course fee</div>
-            <a class="tcm-btn tcm-btn-primary" href="/courses/data-analytics-with-excel-sql-power-bi-python">Explore program <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-          </article>
-          <article class="tcm-invest-card tcm-invest-in">
-            <div class="tcm-invest-region"><i class="bi bi-geo-alt" aria-hidden="true"></i> INDIA</div>
-            <svg class="tcm-invest-art" viewBox="0 0 280 110" aria-hidden="true" focusable="false" fill="none">
-              <circle cx="140" cy="55" r="49" stroke="#e5d6ce"/><circle cx="140" cy="55" r="38" stroke="#e5d6ce" stroke-dasharray="3 5"/>
-              <g class="tcm-invest-growth"><path d="M88 91V75H114V91M121 91V57H147V91M154 91V37H180V91" fill="#a12518" opacity=".12"/><path d="M88 91V75H114V91M121 91V57H147V91M154 91V37H180V91" stroke="#a12518" stroke-width="1.5"/><path d="M91 62L124 42L143 46L181 12M165 12H181V28" stroke="#a12518" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-            </svg>
-            <h3>Big dreams.<br><em>Not big fees.</em></h3>
-            <p>Your affordable learning journey.</p>
-            <div class="tcm-invest-price" data-invest-in>View course fee</div>
-            <a class="tcm-btn tcm-btn-primary" href="/courses/data-analytics-with-excel-sql-power-bi-python">Start learning <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-
-
 
     <!-- SECTION 4: FEATURED PARTNER -->
     <section class="tcm-section" aria-labelledby="new-year-learning">
@@ -1055,7 +943,6 @@
         </div>
       </div>
     </section>
-
 
     <!-- ========================================================================
          SECTION 7: WHY TCM ONE
@@ -1678,106 +1565,6 @@
               Yes. Learners who complete the required project deliverables and attend the scheduled cohort receive an official, shareable certificate of completion from TCM One.
             </div>
           </details>
-
-          <details class="tcm-faq-item">
-            <summary class="tcm-faq-summary">
-              <span>Can I join TCM One from Vietnam, the US or another country?</span>
-              <i class="bi bi-plus-lg" aria-hidden="true"></i>
-            </summary>
-            <div class="tcm-faq-body">
-              Yes. International learners can join live online cohorts. Before enrolling, share your country and preferred class timing so our team can confirm a suitable batch.
-            </div>
-          </details>
-
-          <details class="tcm-faq-item">
-            <summary class="tcm-faq-summary">
-              <span>Are classes available in English and Hindi?</span>
-              <i class="bi bi-plus-lg" aria-hidden="true"></i>
-            </summary>
-            <div class="tcm-faq-body">
-              TCM One offers English and Hindi learning options. Confirm the teaching language of your selected cohort before enrollment.
-            </div>
-          </details>
-
-          <details class="tcm-faq-item">
-            <summary class="tcm-faq-summary">
-              <span>Can I request a batch that matches my time zone?</span>
-              <i class="bi bi-plus-lg" aria-hidden="true"></i>
-            </summary>
-            <div class="tcm-faq-body">
-              Yes. Share your preferred local time and time zone through the enrollment or contact form. Our team will confirm availability; a requested time is not guaranteed until confirmed.
-            </div>
-          </details>
-
-          <details class="tcm-faq-item">
-            <summary class="tcm-faq-summary">
-              <span>How much does a Data Analytics course cost?</span>
-              <i class="bi bi-plus-lg" aria-hidden="true"></i>
-            </summary>
-            <div class="tcm-faq-body">
-              Current fees are shown on the <a href="/courses/data-analytics-with-excel-sql-power-bi-python">Data Analytics course page</a>. The programme covers Excel, SQL, Power BI and Python. Review the current curriculum and fee before enrolling.
-            </div>
-          </details>
-
-          <details class="tcm-faq-item">
-            <summary class="tcm-faq-summary">
-              <span>Why does the course price change when I select another currency?</span>
-              <i class="bi bi-plus-lg" aria-hidden="true"></i>
-            </summary>
-            <div class="tcm-faq-body">
-              International course pricing includes a 35% adjustment to the Indian base fee. Displayed foreign-currency amounts are approximate and may vary with exchange rates. Review your final payable amount before completing payment.
-            </div>
-          </details>
-
-          <details class="tcm-faq-item">
-            <summary class="tcm-faq-summary">
-              <span>How can international students pay their course fees?</span>
-              <i class="bi bi-plus-lg" aria-hidden="true"></i>
-            </summary>
-            <div class="tcm-faq-body">
-              International learners can review the payment instructions through the international enrollment form on their chosen course page. Full payment is required for international enrollment.
-            </div>
-          </details>
-
-          <details class="tcm-faq-item">
-            <summary class="tcm-faq-summary">
-              <span>What if I miss a live class?</span>
-              <i class="bi bi-plus-lg" aria-hidden="true"></i>
-            </summary>
-            <div class="tcm-faq-body">
-              Session recordings and supplementary study materials are available to enrolled learners. Ask your mentor about the recording and any practice work you need to complete.
-            </div>
-          </details>
-
-          <details class="tcm-faq-item">
-            <summary class="tcm-faq-summary">
-              <span>Can I speak to a mentor before enrolling?</span>
-              <i class="bi bi-plus-lg" aria-hidden="true"></i>
-            </summary>
-            <div class="tcm-faq-body">
-              You can request a demo or contact our team to discuss your learning goals, course suitability and available batches before paying. Demo availability depends on the schedule.
-            </div>
-          </details>
-
-          <details class="tcm-faq-item">
-            <summary class="tcm-faq-summary">
-              <span>Will I work on practical projects and receive career guidance?</span>
-              <i class="bi bi-plus-lg" aria-hidden="true"></i>
-            </summary>
-            <div class="tcm-faq-body">
-              Our instructor-led programmes include guided practical work and mentor feedback. Review your selected course for its specific projects and career support. Course completion does not guarantee a job.
-            </div>
-          </details>
-
-          <details class="tcm-faq-item">
-            <summary class="tcm-faq-summary">
-              <span>Where can I check the refund and cancellation terms?</span>
-              <i class="bi bi-plus-lg" aria-hidden="true"></i>
-            </summary>
-            <div class="tcm-faq-body">
-              Please read our <a href="/refund-policy.html">Refund &amp; Cancellation Policy</a> before making payment. Contact our team if you need clarification about your enrollment.
-            </div>
-          </details>
         </div>
       </div>
     </section>
@@ -1978,5 +1765,6 @@
   <!-- Client-side Scripts -->
   <script src="./assets/tcm-editorial.js?v=2.31"></script>
   <script src="./assets/tcm-app.js?v=2.2.5" data-tcm-demo-only defer></script>
+  <script src="./assets/hero-video.js" defer></script>
 </body>
 </html>

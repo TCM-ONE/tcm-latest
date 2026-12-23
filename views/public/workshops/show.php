@@ -115,14 +115,12 @@
   <script type="application/ld+json"><?= json_encode($webPageSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
   <script type="application/ld+json"><?= json_encode($eventSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
   <script type="application/ld+json"><?= json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
-  <script>
-    gtag('event', 'workshop_view', {
-      workshop_slug: <?= json_encode((string) $workshop['slug']) ?>,
-      workshop_title: <?= json_encode((string) $workshop['title']) ?>,
-      value: <?= json_encode(\TCM\Services\RegionalPricing::charge($price)) ?>,
-      currency: 'INR'
-    });
-  </script>
+  <script type="application/json" id="tcm-workshop-analytics"><?= json_encode([
+    'workshop_slug' => (string) $workshop['slug'],
+    'workshop_title' => (string) $workshop['title'],
+    'value' => \TCM\Services\RegionalPricing::charge($price),
+    'currency' => 'INR',
+  ], JSON_HEX_TAG) ?></script>
 
   <style>
     html, body {
@@ -600,7 +598,7 @@
   </div>
 
   <!-- Scripts -->
-  <script src="<?= base_url('/assets/tcm-editorial.js?v=2.25') ?>"></script>
+  <script src="<?= base_url('/assets/tcm-editorial.js?v=2.31') ?>"></script>
   <script src="<?= base_url('/assets/cai-assistant.js?v=2.20') ?>"></script>
 </body>
 </html>
